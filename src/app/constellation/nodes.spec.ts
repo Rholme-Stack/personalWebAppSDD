@@ -39,6 +39,17 @@ function angleBetween(a: number, b: number): number {
   return d > Math.PI ? 2 * Math.PI - d : d;
 }
 
+describe('PALETTE', () => {
+  it('should be the light palette: red, ink, gray and dark red', () => {
+    expect(PALETTE.map((c) => c.hex)).toEqual(['#c4001a', '#111111', '#6b6b6b', '#8f0013']);
+  });
+
+  it('should have weights that add up to 1', () => {
+    const total = PALETTE.reduce((sum, c) => sum + c.weight, 0);
+    expect(total).toBeCloseTo(1, 10);
+  });
+});
+
 describe('buildNodes', () => {
   const positions = samplePositions();
   const nodes = buildNodes(positions, mulberry32(SEED));

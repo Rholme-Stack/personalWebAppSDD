@@ -9,15 +9,14 @@
 }
 
 :root {
-  /* Colors */
-  --color-void: #000000;
-  --color-bone-white: #ffffff;
-  --color-ash-gray: #9a9a9a;
-  --color-silver-mist: #bdbdbd;
-  --color-electric-iris: #8052ff;
-  --color-mint-signal: #4fe3c1;
-  --color-deep-verdant: #15846e;
-  --color-overlay: rgb(0 0 0 / 60%);
+  /* Colors (light palette: cream, ink and one red accent) */
+  --color-bg: #f2f1ec;
+  --color-surface: rgb(210 210 210 / 55%);
+  --color-text: #111111;
+  --color-text-soft: #3d3d3d;
+  --color-muted: #6b6b6b;
+  --color-accent: #c4001a;
+  --color-overlay: rgb(242 241 236 / 85%);
 
   /* Typography */
   --font-inter:
@@ -82,8 +81,8 @@ html:has(app-site-header.menu-open) {
 
 body {
   margin: 0;
-  background: var(--color-void);
-  color: var(--color-bone-white);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-inter);
   font-weight: var(--font-weight-extralight);
   font-size: var(--text-body);
@@ -103,7 +102,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-electric-iris);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
@@ -134,14 +133,28 @@ a {
   letter-spacing: -0.035em;
 }
 
-/* Primary Action Button (DESIGN.md): violet pill. */
+/* Light card behind a section's content, so the constellation does not cross the text.
+   No blur: it would repaint the animated canvas behind it on every frame. */
+.panel {
+  padding: var(--spacing-24);
+  border-radius: var(--radius-cards);
+  background: var(--color-surface);
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding: var(--spacing-36);
+  }
+}
+
+/* Primary Action Button: black pill with light text (like "APROVÉCHALAS"); red on hover. */
 .button-primary {
   display: inline-block;
   padding: 14px 18px;
   border: 0;
   border-radius: var(--radius-buttons);
-  background: var(--color-electric-iris);
-  color: var(--color-bone-white);
+  background: var(--color-text);
+  color: var(--color-bg);
   font: inherit;
   font-size: var(--text-nav-label);
   font-weight: var(--font-weight-semibold);
@@ -153,5 +166,5 @@ a {
 }
 
 .button-primary:hover {
-  background: #6d3df5;
+  background: var(--color-accent);
 }

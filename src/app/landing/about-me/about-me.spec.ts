@@ -18,6 +18,15 @@ describe('AboutMe', () => {
     expect(compiled.querySelector('section#about')).not.toBeNull();
   });
 
+  it('should put the title and the content on a panel', async () => {
+    const compiled = await render('en');
+    const panel = compiled.querySelector('section#about > .panel');
+    expect(panel).not.toBeNull();
+    for (const selector of ['#about-title', '.photo', '.bio', '.social']) {
+      expect(panel!.querySelector(selector)).not.toBeNull();
+    }
+  });
+
   it('should show the name', async () => {
     const compiled = await render('en');
     expect(compiled.querySelector('.name')?.textContent?.trim()).toBe('Rodrigo Holme');

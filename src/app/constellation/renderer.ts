@@ -47,7 +47,7 @@ export class ConstellationRenderer {
       return null;
     }
     const gl = canvas.getContext('webgl2', {
-      alpha: false,
+      alpha: true,
       antialias: false,
       depth: false,
       powerPreference: 'low-power',
@@ -76,8 +76,9 @@ export class ConstellationRenderer {
     gl.useProgram(program);
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);
-    gl.clearColor(0, 0, 0, 1);
+    // Transparent canvas over the light page: normal (premultiplied) blending, not additive glow.
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0, 0, 0, 0);
   }
 
   setNodes(nodes: ConstellationNodes): void {

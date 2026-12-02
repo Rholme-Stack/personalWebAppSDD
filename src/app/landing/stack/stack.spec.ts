@@ -14,6 +14,13 @@ describe('Stack', () => {
     expect(compiled.querySelector('section#stack')).not.toBeNull();
   });
 
+  it('should put the title and the list on a panel', () => {
+    const panel = compiled.querySelector('section#stack > .panel');
+    expect(panel).not.toBeNull();
+    expect(panel!.querySelector('#stack-title')).not.toBeNull();
+    expect(panel!.querySelectorAll('li').length).toBe(3);
+  });
+
   it('should list .NET, Angular and SQL', () => {
     const names = Array.from(compiled.querySelectorAll('li')).map((li) => li.textContent?.trim());
     expect(names).toEqual(['.NET', 'Angular', 'SQL']);

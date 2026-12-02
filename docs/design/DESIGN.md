@@ -1,24 +1,26 @@
 # Rodrigo Holme — Style Reference
-> constellation floating on black velvet
+> constellation of ink and red on warm paper
 
-**Theme:** dark
+**Theme:** light (since 2026-12-02, feature [007-paleta-clara](../../specs/007-paleta-clara/spec.md); it replaced the original dark theme)
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-The site operates as a dark-stage environment where black voids meet a single vivid violet accent, punctuated by mint sparks. Typography is monolithic and weightless — Inter at weight 400 dominates every heading at outsized scales (78–113px) with aggressive negative tracking, so headlines feel sculptural rather than informational. The visual centerpiece is a constellation of tiny multicolored triangular particles forming a 3D bust of Rodrigo that turns with the mouse and bursts apart as the visitor scrolls, which acts as the site's signature gesture: the person behind the site visualized as distributed points of light rather than a photo. Layout follows a spacious two-column rhythm — oversized left-aligned headlines paired with generous body copy, floating on pure black with no panels, borders, or cards. Components are intentionally reduced to their most essential form: one violet pill button, ghost text links, and large-format text blocks.
+The site sits on warm cream paper with near-black ink and a single red accent, like a printed poster: flat, high-contrast and quiet, with red reserved for what should catch the eye. Typography is monolithic and weightless — Inter at weight 400 dominates every heading at outsized scales (78–113px) with aggressive negative tracking, so headlines feel sculptural rather than informational. The visual centerpiece is a constellation of tiny red, ink and gray triangular particles forming a 3D bust of Rodrigo that turns with the mouse and bursts apart as the visitor scrolls, which acts as the site's signature gesture: the person behind the site visualized as distributed points rather than a photo. Layout follows a spacious two-column rhythm — oversized left-aligned headlines paired with generous body copy. Reading sections (About Me, Stack) sit on a light translucent panel so the particles never cross the text; everything else floats on the cream page. Components are intentionally reduced to their most essential form: one black pill button, ghost text links, and large-format text blocks.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Void | `#000000` | `--color-void` | Page canvas, section backgrounds, negative space — pure black is the dominant surface, not dark gray, creating the void that lets chromatic accents float |
-| Bone White | `#ffffff` | `--color-bone-white` | Headlines, body text, icon fills, nav active state — the only typographic color, carrying maximum hierarchy on black |
-| Ash Gray | `#9a9a9a` | `--color-ash-gray` | Muted nav text, ghost link color, secondary labels — recedes behind primary text without going invisible |
-| Silver Mist | `#bdbdbd` | `--color-silver-mist` | Tertiary body text, caption-level information — the quietest readable gray, for supporting context |
-| Electric Iris | `#8052ff` | `--color-electric-iris` | Primary action buttons, logo mark, brand accents — the single saturated violet that signals interactivity and brand identity against the black void |
-| Mint Signal | `#4fe3c1` | `--color-mint-signal` | Highlight emphasis text, accent links, attention punctuation — bright mint against violet creates the brand's chromatic tension |
-| Deep Verdant | `#15846e` | `--color-deep-verdant` | Secondary surface tint, logo gradient stop — appears as the deeper end of the brand gradient and in subtle accent washes |
-| Overlay | `rgb(0 0 0 / 60%)` | `--color-overlay` | Full-screen menu only: translucent black over the page, never blurred |
+| Cream | `#f2f1ec` | `--color-bg` | Page canvas, header bar, negative space — warm off-white paper, never pure white, so the page feels printed rather than lit |
+| Panel | `rgb(210 210 210 / 55%)` | `--color-surface` | Reading panels (About Me, Stack) — light neutral gray over cream (≈ `#e0e0de`), translucent so the particles behind still show, softened |
+| Ink | `#111111` | `--color-text` | Headlines, body text, icon fills, primary button fill — the typographic color, carrying maximum hierarchy on cream |
+| Graphite | `#3d3d3d` | `--color-text-soft` | Body copy that should read softer than headlines (About Me bio) |
+| Ash Gray | `#6b6b6b` | `--color-muted` | Muted nav text, language selector, secondary labels, social icons — the lightest gray that still passes AA on cream |
+| Signal Red | `#c4001a` | `--color-accent` | The single accent: hero role and cursor, role label, menu hover/focus, focus outline, primary button hover — red marks what should catch the eye |
+| Deep Red | `#8f0013` | — | Not a UI token: darker end of the logo gradient and one of the particle colors |
+| Overlay | `rgb(242 241 236 / 85%)` | `--color-overlay` | Full-screen menu only: translucent cream over the page, never blurred |
+
+**Contrast (WCAG AA):** Ink on Cream 16.7:1 · Ink on Panel 14.3:1 · Graphite on Panel 8.2:1 · Ash Gray on Cream 4.7:1 · Ash Gray icons on Panel 4.0:1 · Signal Red on Cream 5.5:1 · Signal Red on Panel 4.7:1 · Cream on Ink (button) 16.7:1 · Cream on Signal Red (button hover) 5.5:1. Signal Red was `#d6001c` until the gray panel: on it, the 12px role label fell to 4.1:1, so the red was deepened slightly.
 
 ## Tokens — Typography
 
@@ -86,50 +88,55 @@ The site operates as a dark-stage environment where black voids meet a single vi
 
 - **Page max-width:** 1280px
 - **Section gap:** 60-120px
-- **Card padding:** 24-38px
+- **Card padding:** 24px on mobile, 36px from 768px
 - **Element gap:** 6-18px
 
 ## Components
 
 ### Primary Action Button
-**Role:** Filled violet pill, the sole interactive CTA
+**Role:** Filled black pill, the sole interactive CTA
 
-Background #8052ff (Electric Iris), white text, 22.5px border-radius (pill), 14.4px vertical padding × 15.96px horizontal padding. Inter 14px weight 400 or 600, uppercase with 0.025em tracking. The high radius (22.5px on ~45px height) creates a full pill shape — soft, friendly, unmistakable as the primary action.
+Background #111111 (Ink), cream #f2f1ec text, turning #c4001a (Signal Red) on hover. 24px border-radius (pill), 14px vertical padding × 18px horizontal padding. Inter 14px weight 600, uppercase with 0.025em tracking. The high radius on a ~45px height creates a full pill shape — soft, friendly, unmistakable as the primary action.
 
 ### Ghost Text Button
 **Role:** Underlined or bare text link, secondary action
 
-No background, no border, color #ffffff or #9a9a9a. Inter 14px weight 400. Used for inline links. The absence of any container means visual hierarchy comes entirely from type weight and tracking.
+No background, no border, color #111111 or #6b6b6b. Inter 14px weight 400. Used for inline links. The absence of any container means visual hierarchy comes entirely from type weight and tracking.
 
 ### Logo Lockup
 **Role:** Brand mark in header
 
 The **RH monogram** (`public/logo-rh.svg`) at 28px, with no wordmark next to it. It is a link back to the top of the page and its `alt` is "Rodrigo Holme", so screen readers still hear the name.
 
-**The mark:** R and H share the middle stem and the R's leg is the H's left foot, so the pair fits a square. Sharp, geometric strokes (stem ≈ 16% of the height); the R bowl has its top-right corner cut at 45° — the "angular fragment". Filled with a diagonal linear gradient from #8052ff (violet, top-left) to #15846e (teal, bottom-right). The H's top-right corner breaks off as a small #4fe3c1 mint triangle, echoing the bust bursting into particles on scroll. Always on pure black; no outline, shadow or container.
+**The mark:** R and H share the middle stem and the R's leg is the H's left foot, so the pair fits a square. Sharp, geometric strokes (stem ≈ 16% of the height); the R bowl has its top-right corner cut at 45° — the "angular fragment". Filled with a diagonal linear gradient from #c4001a (Signal Red, top-left) to #8f0013 (Deep Red, bottom-right). The H's top-right corner breaks off as a small #111111 ink triangle, echoing the bust bursting into particles on scroll. Always on the cream page; no outline, shadow or container. (Until 2026-12-02: violet #8052ff → teal #15846e with a mint #4fe3c1 fragment, on black.)
 
-**Favicon:** the same file is the browser-tab icon (SVG), with `favicon.ico` (16, 32 and 48px, generated from the logo on a transparent background) as fallback. It still reads at 16px; the mint fragment becomes a single pixel.
+**Favicon:** the same file is the browser-tab icon (SVG), with `favicon.ico` (16, 32 and 48px, generated from the logo on a transparent background) as fallback. It still reads at 16px; the ink fragment becomes a single pixel.
 
 **Discarded variants (2026-11-22):** a faceted version split into triangles and a constellation version with nodes and lines — both stop reading below 48px.
 
 ### About Me Card
 **Role:** Portrait + name + role display
 
-No background, no border, no shadow. Large rounded-rectangle portrait photo (~24px corner radius) with role label in 12px uppercase #8052ff and name in large white display type below. Social icons (Twitter, LinkedIn) appear as small inline glyphs. Cards float on the black canvas with only whitespace separation.
+Sits inside a Section Panel together with the section title. Large rounded-rectangle portrait photo (~24px corner radius) with role label in 12px uppercase #c4001a and name in large ink display type below, then the bio in Graphite. Social icons (LinkedIn, GitHub, Instagram) appear as small inline glyphs in #6b6b6b, turning ink on hover.
+
+### Section Panel
+**Role:** Keeps reading sections clear of the constellation
+
+A light gray translucent card (`--color-surface`, neutral gray `rgb(210 210 210)` at 55% over cream) holding a whole section, title included: About Me and Stack. 24px radius (the same as the portrait), 24px padding on mobile and 36px from 768px, no border, no shadow and no blur — the particles behind keep about half their strength, so the constellation still shows through without crossing the text, while around the panel it keeps its full strength. It stays inside the page gutters at every width. The hero and Photos have no panel.
 
 ### Carousel Navigation Dot
 **Role:** Indicator for slide position in the personal photo carousel (my Instagram images)
 
-Small filled circle ~8px diameter, #8052ff violet for active state. Inactive dots are dimmer or omitted. Padding is minimal — sits directly in the content flow without a container.
+Small filled circle ~8px diameter, #c4001a red for active state. Inactive dots are dimmer or omitted. Padding is minimal — sits directly in the content flow without a container.
 
-**Current state — Coming soon:** until the Instagram images are added, the carousel area shows only the message "Coming soon", centered, in 14px uppercase Inter weight 600 with 0.025em tracking, color #9a9a9a. No dots, no arrows, no placeholder images.
+**Current state — Coming soon:** until the Instagram images are added, the carousel area shows only the message "Coming soon", centered, in 14px uppercase Inter weight 600 with 0.025em tracking, color #6b6b6b. No dots, no arrows, no placeholder images.
 
 ### Hero Constellation Visualization
 **Role:** Signature brand imagery — 3D particle bust of Rodrigo
 
-Thousands of tiny triangular glyphs in a full spectrum of vivid colors (violet, mint, teal, magenta, blue) forming a **3D bust of Rodrigo** — head, neck and shoulders, cut just below the shoulder line — against pure black. The shape comes from his own photos (a full 360° turn, mainly for the shoulders) and a 360° selfie video (mainly for the head); only the person is used, never the background. The bust must read as a bust at a glance: his silhouette (head shape, hair, profile, shoulders) is recognizable, fine facial features are not required. The particles are alive: they shimmer and drift slightly (a few px) without breaking the shape. A few hundred loose particles float around it as well.
+Thousands of tiny triangular glyphs in red, deep red, ink and gray forming a **3D bust of Rodrigo** — head, neck and shoulders, cut just below the shoulder line — on the cream page. The shape comes from his own photos (a full 360° turn, mainly for the shoulders) and a 360° selfie video (mainly for the head); only the person is used, never the background. The bust must read as a bust at a glance: his silhouette (head shape, hair, profile, shoulders) is recognizable, fine facial features are not required. The particles are alive: they shimmer and drift slightly (a few px) without breaking the shape. A few hundred loose particles float around it as well.
 
-**Nodes and depth:** nodes sit on the surface of the bust, not inside it, slightly denser along the hairline, ears, profile, jaw, neck and shoulder line so the shape reads clearly. Each node keeps one color from the palette: violet `#8052ff`, mint `#4fe3c1`, blue `#4f7bff`, magenta `#e04bf0` and teal `#15846e` (the blue and magenta exist only in the constellation, not as UI tokens). Node size is adjusted for the bust (was 1–2px for the flat figure): **1.5–4px depending on depth** — nearest nodes are the largest and fully opaque, farthest are the smallest at ~35% opacity. The bust is drawn with real perspective, so when it turns the face and the back of the head move at different speeds. These depth cues are what make it read as 3D: keep them.
+**Nodes and depth:** nodes sit on the surface of the bust, not inside it, slightly denser along the hairline, ears, profile, jaw, neck and shoulder line so the shape reads clearly. Each node keeps one color from the palette: red `#c4001a` (40%), ink `#111111` (25%), gray `#6b6b6b` (20%) and deep red `#8f0013` (15%). The canvas is transparent and nodes are painted over the page with their own opacity (normal blending): where many overlap the bust gets denser and darker, not brighter. (Until 2026-12-02: violet, mint, blue, magenta and teal, added up as light on black.) Node size is adjusted for the bust (was 1–2px for the flat figure): **1.5–4px depending on depth** — nearest nodes are the largest and fully opaque, farthest are the smallest at ~35% opacity. The bust is drawn with real perspective, so when it turns the face and the back of the head move at different speeds. These depth cues are what make it read as 3D: keep them.
 
 **Placement:** a fixed background behind the whole page. Wide screens (≥ 1024px): right half of the first screen, next to the name and role, bust about 75% of the viewport height. Narrower screens: centered behind the content at ~50% opacity, bust about 60% of the viewport height and never wider than 90% of the viewport.
 
@@ -137,42 +144,42 @@ Thousands of tiny triangular glyphs in a full spectrum of vivid colors (violet, 
 
 **Touch devices (no mouse):** slow continuous auto-rotation, one full turn every ~20s.
 
-**Scroll behaviour:** the explosion follows the whole length of the page: progress = scroll position ÷ total scrollable distance (0 at the top, 1 at the bottom). At 0 the bust is fully composed. As progress grows, each node flies outward from the center of the bust along its own direction in 3D — sideways, up, down, toward the viewer and into the background — each at its own speed, so it bursts open rather than just scaling up; the start is gentle (eased). Nodes keep their full brightness (no fading), and at 1 they are spread evenly across the whole viewport; they stay small and sparse enough that text on top of them is always easy to read. The cloud keeps rotating (mouse or auto-rotation) at any point of the explosion. Scrolling back up recomposes it — it follows the scroll in both directions, and the same scroll position always shows the same state.
+**Scroll behaviour:** the explosion follows the whole length of the page: progress = scroll position ÷ total scrollable distance (0 at the top, 1 at the bottom). At 0 the bust is fully composed. As progress grows, each node flies outward from the center of the bust along its own direction in 3D — sideways, up, down, toward the viewer and into the background — each at its own speed, so it bursts open rather than just scaling up; the start is gentle (eased). Nodes keep their full strength (no fading), and at 1 they are spread evenly across the whole viewport; they stay small and sparse, and the reading sections sit on a Section Panel, so text is always easy to read. The cloud keeps rotating (mouse or auto-rotation) at any point of the explosion. Scrolling back up recomposes it — it follows the scroll in both directions, and the same scroll position always shows the same state.
 
-**Loading:** page content renders first; the constellation fades in (~600ms) once ready. If the browser cannot draw it, nothing is shown — just the black canvas.
+**Loading:** page content renders first; the constellation fades in (~600ms) once ready. If the browser cannot draw it, nothing is shown — just the cream page.
 
 **Reduced motion:** with `prefers-reduced-motion`, the bust is shown composed, still and facing front (no shimmer, no rotation) and simply fades out with the scroll instead of exploding. It is decorative: hidden from screen readers, never focusable, and it never catches clicks or text selection.
 
 ### Hero Role
 **Role:** What Rodrigo does, typed under the name in the hero
 
-14px Inter weight 600, uppercase, 0.025em tracking, mint `#4fe3c1`, 24px below the name: "Full-stack developer" / "Desarrollador full stack" / "Programador full stack". It is typed in a loop as if a person were writing it: letter by letter with an irregular rhythm (70–190ms, a little longer before a new word), 3s complete, deleted letter by letter (45ms each), 700ms empty, and again. A 2px mint cursor follows the last letter: solid while typing or deleting, blinking (1s) while the text is still. The line keeps its height, so nothing around it moves. Changing the language starts again with the new text. Screen readers always get the whole text. With `prefers-reduced-motion`: whole text, still, no cursor. Only the hero role moves; the About Me role label is static.
+14px Inter weight 600, uppercase, 0.025em tracking, red `#c4001a`, 24px below the name: "Full-stack developer" / "Desarrollador full stack" / "Programador full stack". It is typed in a loop as if a person were writing it: letter by letter with an irregular rhythm (70–190ms, a little longer before a new word), 3s complete, deleted letter by letter (45ms each), 700ms empty, and again. A 2px red cursor follows the last letter: solid while typing or deleting, blinking (1s) while the text is still. The line keeps its height, so nothing around it moves. Changing the language starts again with the new text. Screen readers always get the whole text. With `prefers-reduced-motion`: whole text, still, no cursor. Only the hero role moves; the About Me role label is static.
 
 ### Section Headline Block
 **Role:** Oversized left-aligned headline + supporting copy
 
-Two-column asymmetric layout: headline at 78–113px weight 400 Inter in white with -0.04em tracking, occupying left half. Body copy at 18px weight 200 (ultra-light) in white or silver, with a small uppercase label (#4fe3c1 mint) above the body. No boxes, no borders — pure typographic composition on black.
+Two-column asymmetric layout: headline at 78–113px weight 400 Inter in ink with -0.04em tracking, occupying left half. Body copy at 18px weight 200 (ultra-light) in ink or graphite, with a small uppercase label (#c4001a red) above the body. No borders — pure typographic composition on cream, or on a Section Panel when particles would cross the text.
 
 ### Navigation Bar
 **Role:** Top-aligned site navigation
 
-Transparent background sitting directly on black canvas. One row at every width, left to right: RH monogram, language selector, Contact button (filled violet pill) and menu button; everything but the logo is grouped on the right, 24px apart (12px on mobile). There are no section links in the bar: they live in the Full-Screen Menu. No border, no backdrop blur.
+Cream background, the same as the page, so the bar blends into it. One row at every width, left to right: RH monogram, language selector, Contact button (filled black pill) and menu button; everything but the logo is grouped on the right, 24px apart (12px on mobile). There are no section links in the bar: they live in the Full-Screen Menu. No border, no backdrop blur.
 
-**Contact button:** there is no contact section; the button opens Rodrigo's LinkedIn profile in a new tab. Its visible text is translated (Contact / Contacto / Contato), followed by the 16px LinkedIn logo in white, 6px to the right and decorative (`alt=""`). Its accessible name starts with that same word and says it opens LinkedIn in a new tab.
+**Contact button:** there is no contact section; the button opens Rodrigo's LinkedIn profile in a new tab. Its visible text is translated (Contact / Contacto / Contato), followed by the 16px LinkedIn logo in white on the black pill, 6px to the right and decorative (`alt=""`). Its accessible name starts with that same word and says it opens LinkedIn in a new tab.
 
-**Language selector:** closed, a 64px-wide pill with only the language code (EN, ES, PT) and a small chevron: 14px Inter weight 600, 0.025em tracking, #9a9a9a (white on hover/focus), transparent background, 1px #9a9a9a border, 24px radius, 6px 12px padding. The width never changes with the language. On top of it sits a transparent native `<select>`, so the dropdown, the keyboard and the screen reader announcement are the system's. Options are always written in full in their own language (English, Español, Português (Brasil)). Its label ("Language") is visually hidden but available to screen readers.
+**Language selector:** closed, a 64px-wide pill with only the language code (EN, ES, PT) and a small chevron: 14px Inter weight 600, 0.025em tracking, #6b6b6b (ink on hover/focus), transparent background, 1px #6b6b6b border, 24px radius, 6px 12px padding. The width never changes with the language. On top of it sits a transparent native `<select>`, so the dropdown, the keyboard and the screen reader announcement are the system's. Options are always written in full in their own language (English, Español, Português (Brasil)). Its label ("Language") is visually hidden but available to screen readers.
 
-**Menu button:** 24px icon of three 2px white lines, 44px to press, at the right edge. With the menu open it becomes an X in exactly the same place. Its accessible name ("Menu") never changes; `aria-expanded` tells the state.
+**Menu button:** 24px icon of three 2px ink lines, 44px to press, at the right edge. With the menu open it becomes an X in exactly the same place. Its accessible name ("Menu") never changes; `aria-expanded` tells the state.
 
 ### Full-Screen Menu
 **Role:** Links to the sections (About Me, Stack, Photos)
 
-Covers 100% of the screen, behind the bar (which stays visible and usable) and in front of the page. Background: `--color-overlay`, no blur, so the constellation keeps moving in view; the page text behind also fades to 40% so it does not compete with the options. Options stacked on the left at the page edge, vertically centered, clamp(48px, 8vw, 78px) Inter weight 400 white with -0.04em tracking; mint on hover and focus. Closes with the X, Escape, the logo or by choosing an option. While open, the page behind does not scroll and is inert. 200ms fade in and out; none with `prefers-reduced-motion`.
+Covers 100% of the screen, behind the bar (which stays visible and usable) and in front of the page. Background: `--color-overlay` (translucent cream), no blur, so the constellation keeps moving in view; the page text behind also fades to 40% so it does not compete with the options. Options stacked on the left at the page edge, vertically centered, clamp(48px, 8vw, 78px) Inter weight 400 ink with -0.04em tracking; red on hover and focus. Closes with the X, Escape, the logo or by choosing an option. While open, the page behind does not scroll and is inert. 200ms fade in and out; none with `prefers-reduced-motion`.
 
 ### Stack List
 **Role:** Technologies Rodrigo works with
 
-Horizontal row (wraps on mobile) of items, each one a 48px monochrome white logo above its name in 18px Inter weight 400, white. 36px gap between items. No cards, no borders — logos float on black like the rest of the page.
+Horizontal row (wraps on mobile) of items, each one a 48px monochrome ink logo above its name in 18px Inter weight 400, ink. 36px gap between items. The title and the row sit on a Section Panel; no borders around the items.
 
 ### Photos Section (Coming soon)
 **Role:** Placeholder for the future Instagram photo carousel
@@ -182,75 +189,78 @@ Section headline like the rest, and below it the "Coming soon" message as descri
 ### Ambient Particle Field
 **Role:** Decorative scattered triangle glyphs
 
-Small outlined triangles in various chromatic colors (#8052ff violet, #4fe3c1 mint, #15846e teal, plus assorted purples and blues) scattered at low opacity across the background outside the main constellation. Creates atmospheric depth without competing with the central visualization.
+Small triangles in the constellation palette (#c4001a red, #111111 ink, #6b6b6b gray, #8f0013 deep red) scattered at low opacity across the background outside the main constellation. Creates atmospheric depth without competing with the central visualization.
 
 ## Do's and Don'ts
 
 ### Do
-- Use #8052ff (Electric Iris) exclusively for filled action buttons — no other saturated color should appear as a button background
+- Use #111111 (Ink) for filled action buttons, with #c4001a (Signal Red) only on hover — no other color should appear as a button background
+- Keep #c4001a (Signal Red) as the single accent — one red, used sparingly, for what should catch the eye
 - Set every headline at weight 400, never bold — the site achieves hierarchy through scale (78–113px) and tracking (-0.04em), not font weight
 - Use Inter weight 200 for 18px body text — the ultra-light weight is a signature, do not substitute weight 400
-- Maintain pure #000000 black as every section background — never use dark gray panels or card surfaces; the void is the design
+- Keep #f2f1ec cream as the page background — warm paper, not pure white
+- Put reading sections that the particles would cross on a Section Panel
+- Check every new color pair against WCAG AA on cream and on the panel
 - Apply -0.04em letter-spacing on all display sizes 42px and above, converting to approximately -4.52px at 113px
 - Use 24px border-radius for buttons, cards, and nav elements as the consistent radius token — pill shapes only at very small sizes
 - Let the particle constellation be the only hero imagery — do not introduce photography, illustrations, or product screenshots into the hero region
 
 ### Don't
-- Do not use filled violet (#8052ff) for large background blocks or full sections — it is a button and accent color, not a surface
+- Do not use filled red (#c4001a) for large background blocks or full sections — it is an accent color, not a surface
 - Do not set body text at weight 400 — the site's signature ultra-light (200) body copy is what distinguishes the reading experience
-- Do not introduce card containers with borders, shadows, or background fills — elements float on black with whitespace alone
-- Do not use color #0000ee (default browser link blue) — never specify it; use #4fe3c1 mint or #ffffff for links
-- Do not add gradients to UI components — the site's palette is flat; gradients belong only in the logo and the particle visualization
+- Do not give panels borders, shadows or blur — they are flat, like the rest of the page
+- Do not use color #0000ee (default browser link blue) — never specify it; use #111111 ink or #c4001a red for links
+- Do not use light grays (such as the old #9a9a9a) for text on cream — they fall below AA; #6b6b6b is the lightest allowed
+- Do not add gradients to UI components — the site's palette is flat; gradients belong only in the logo
 - Do not use system fonts as substitutes when Inter-equivalent geometry matters — use Inter as fallback but preserve the weight 200 body and weight 400 headline convention
-- Do not place multiple filled buttons in proximity — the violet pill is reserved for singular primary actions per view
+- Do not place multiple filled buttons in proximity — the black pill is reserved for singular primary actions per view
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 0 | Void Canvas | `#000000` | Full-page background, all section backgrounds, the base void |
-| 1 | Deep Verdant Tint | `#15846e` | Subtle accent surface for brand gradient and logo depth |
-| 2 | Electric Iris | `#8052ff` | Highest surface — filled buttons, active interactive elements only |
+| 0 | Cream Canvas | `#f2f1ec` | Full-page background and header bar |
+| 1 | Panel | `rgb(210 210 210 / 55%)` | Reading sections (About Me, Stack), over the constellation |
+| 2 | Ink | `#111111` | Highest surface — the filled primary button only |
 
 ## Elevation
 
-The site uses no shadows or elevation. All hierarchy is achieved through scale, color contrast, and whitespace on a flat black canvas. The absence of cards-with-shadows is deliberate — the void is the design, and any shadow would break the floating-in-space quality of the typography and particle constellation.
+The site uses no shadows or elevation. All hierarchy is achieved through scale, color contrast, and whitespace on a flat cream page. Panels are separated from the page only by their light gray tint — no shadow, no border — so the page stays as flat as print.
 
 ## Imagery
 
-Imagery is entirely procedural and abstract — no photography except the About Me portrait. The signature visual is a dense cloud of thousands of tiny triangular particles in a full vivid spectrum (violets, mints, teals, magentas, blues) forming a 3D bust of Rodrigo. This particle field is animated and acts as both hero art and brand identity. Surrounding ambient particles drift at lower density across the page background. Triangles are 1.5–4px (sized by depth), sharp-edged, in saturated chromatic colors — never grayscale. About Me portraits appear as large rounded-rectangle crops (24px radius) without frames or overlays. The photos and video used to build the bust are never shown. No product screenshots, no lifestyle photography, no solid or shaded 3D renders — the bust is 3D only as points of light; the particle system IS the visual brand.
+Imagery is entirely procedural and abstract — no photography except the About Me portrait. The signature visual is a dense cloud of thousands of tiny triangular particles in red, deep red, ink and gray forming a 3D bust of Rodrigo. This particle field is animated and acts as both hero art and brand identity. Surrounding ambient particles drift at lower density across the page background. Triangles are 1.5–4px (sized by depth), sharp-edged, in the four palette colors only. About Me portraits appear as large rounded-rectangle crops (24px radius) without frames or overlays. The photos and video used to build the bust are never shown. No product screenshots, no lifestyle photography, no solid or shaded 3D renders — the bust is 3D only as points; the particle system IS the visual brand.
 
 ## Layout
 
-Full-bleed sections on pure black canvas, max content width ~1280px centered. Hero is a two-column asymmetric split: oversized left-aligned headline (113px) with body copy and CTA on the left half, 3D particle bust on the right half as a fixed full-page background behind the content. Subsequent sections alternate the two-column composition (visual-left/text-right, then text-left/visual-right) creating a zigzag reading rhythm. Section gaps are generous (60–120px vertical). No card grids, no pricing tables, no multi-column feature blocks — content lives in spacious two-column text+visual arrangements. Navigation is a minimal transparent top bar with a full-screen menu behind an icon, no sidebar, no mega-menu. Density is extremely spacious — one or two elements per viewport, never information-dense.
+Full-bleed sections on the cream page, max content width ~1280px centered. Hero is a two-column asymmetric split: oversized left-aligned headline (113px) with body copy and CTA on the left half, 3D particle bust on the right half as a fixed full-page background behind the content. Subsequent sections alternate the two-column composition (visual-left/text-right, then text-left/visual-right) creating a zigzag reading rhythm. Section gaps are generous (60–120px vertical). No card grids, no pricing tables, no multi-column feature blocks — content lives in spacious two-column text+visual arrangements, with one Section Panel per reading section at most. Navigation is a minimal cream top bar with a full-screen menu behind an icon, no sidebar, no mega-menu. Density is extremely spacious — one or two elements per viewport, never information-dense.
 
 ## Agent Prompt Guide
 
 ## Quick Color Reference
-- Text: #ffffff (primary), #9a9a9a (secondary), #bdbdbd (tertiary)
-- Background: #000000 (canvas only)
-- Border: none — the site uses no visible borders or dividers
-- Accent: #4fe3c1 (Mint Signal) for emphasis highlights
-- primary action: #8052ff (filled action)
+- Text: #111111 (primary), #3d3d3d (soft body), #6b6b6b (muted)
+- Background: #f2f1ec (page), gray rgb(210 210 210) at 55% (panels)
+- Border: none — the site uses no visible borders or dividers, except the 1px #6b6b6b outline of the language pill
+- Accent: #c4001a (Signal Red) for emphasis, hover and focus
+- primary action: #111111 (filled action), #c4001a on hover
 
 ## Example Component Prompts
 
-1. **Hero Section**: Full-bleed #000000 canvas. Two-column split. Left: headline at 78px Inter weight 400, #ffffff, letter-spacing -3.12px, reading 'Unlock collective wisdom.' Body copy at 18px weight 200 Inter, #ffffff, max-width 480px. Above body, a small uppercase label at 14px weight 600, #4fe3c1 mint, letter-spacing 0.35px. Below body, a filled violet pill button: #8052ff background, white text, 14px weight 600 uppercase, 22.5px border-radius, 14.4px vertical padding × 16px horizontal padding. Right: large particle constellation visualization (thousands of tiny colored triangles forming a 3D bust — head, neck and shoulders).
+1. **Hero Section**: Full-bleed #f2f1ec canvas. Two-column split. Left: headline at 78px Inter weight 400, #111111, letter-spacing -3.12px, reading 'Unlock collective wisdom.' Body copy at 18px weight 200 Inter, #111111, max-width 480px. Above body, a small uppercase label at 14px weight 600, #c4001a red, letter-spacing 0.35px. Below body, a filled black pill button: #111111 background, #f2f1ec text, red on hover, 14px weight 600 uppercase, 24px border-radius, 14px vertical padding × 18px horizontal padding. Right: large particle constellation visualization (thousands of tiny red, ink and gray triangles forming a 3D bust — head, neck and shoulders).
 
-2. **Section Headline + Body**: #000000 background. Left-aligned headline at 42px Inter weight 400, #ffffff, letter-spacing -1.68px. Supporting body text at 18px weight 200 Inter, #bdbdbd, max-width 520px. No boxes, no borders, no cards — text floats on void.
+2. **Section Headline + Body**: on a Section Panel (gray rgb(210 210 210) at 55% over #f2f1ec, 24px radius, 36px padding). Left-aligned headline at 42px Inter weight 400, #111111, letter-spacing -1.68px. Supporting body text at 18px weight 200 Inter, #3d3d3d, max-width 520px. No borders, no shadows.
 
-3. **Navigation Bar**: Transparent background on black. Left: 28px RH monogram (violet #8052ff → teal #15846e gradient, mint #4fe3c1 corner fragment), no wordmark. Right, in this order: 64px language pill with the code ('EN') and a chevron in #9a9a9a, 1px #9a9a9a border; filled violet pill 'Contact' button with the white 16px LinkedIn logo after the text, opening LinkedIn in a new tab — #8052ff background, white text, 22.5px radius, 14px weight 600 uppercase; three-line menu icon in #ffffff that opens a full-screen translucent black menu with 'About Me', 'Stack' and 'Photos' in large white Inter weight 400.
+3. **Navigation Bar**: #f2f1ec background. Left: 28px RH monogram (red #c4001a → deep red #8f0013 gradient, ink #111111 corner fragment), no wordmark. Right, in this order: 64px language pill with the code ('EN') and a chevron in #6b6b6b, 1px #6b6b6b border; filled black pill 'Contact' button with the white 16px LinkedIn logo after the text, opening LinkedIn in a new tab — #111111 background, #f2f1ec text, red on hover, 24px radius, 14px weight 600 uppercase; three-line menu icon in #111111 that opens a full-screen translucent cream menu with 'About Me', 'Stack' and 'Photos' in large ink Inter weight 400, red on hover.
 
-4. **About Me Card**: No background, no border. Large portrait photo with 24px border-radius. Above name: role label 'DEVELOPER' at 12px Inter weight 400, #8052ff, uppercase. Below photo: name 'Rodrigo Holme' at 27px Inter weight 400, #ffffff. Social icons inline as small glyphs in #9a9a9a.
+4. **About Me Card**: on a Section Panel, no border. Large portrait photo with 24px border-radius. Above name: role label 'DEVELOPER' at 12px Inter weight 400, #c4001a, uppercase. Below photo: name 'Rodrigo Holme' at 27px Inter weight 400, #111111. Social icons inline as small glyphs in #6b6b6b, ink on hover.
 
-5. **Carousel Indicator**: Two small dots ~8px, filled #8052ff for active position, no background or border around the dot container. Sits centered below carousel content with 30px gap. For now the carousel is not active: it shows the "Coming soon" message instead of images and dots.
+5. **Carousel Indicator**: Two small dots ~8px, filled #c4001a for active position, no background or border around the dot container. Sits centered below carousel content with 30px gap. For now the carousel is not active: it shows the "Coming soon" message instead of images and dots.
 
 ## Similar Brands
 
-- **Linear** — Same dark-void aesthetic with oversized weight-400 display type, generous whitespace, and a single saturated accent (violet/blue) reserved for action — both treat black as an active design material rather than a fallback
-- **Vercel** — Identical pattern: pure black canvas, geometric minimalism, single brand color, weight-400 typography at massive display sizes with aggressive negative tracking — both make black the hero
-- **Anthropic** — Dark mode-first philosophy with serif-free geometric sans, restrained color palette where one accent dominates, and a typographic system that trusts scale over weight for hierarchy
-- **Runway** — Dark void aesthetic with particle/constellation-style generative visuals as brand identity, combined with ultra-light body type and single vivid accent color for CTAs
+- **Swiss / International Typographic Style posters** — Off-white paper, black grotesque type at large scale and a single red used sparingly: hierarchy from scale and placement, not decoration
+- **Print automotive and product ads** — The direct reference for this palette: cream background, black headlines, one line in red and a black pill call to action
+- **Runway** — Particle/constellation-style generative visuals as brand identity, combined with ultra-light body type and a single accent color
 
 ## Quick Start
 
@@ -259,14 +269,13 @@ Full-bleed sections on pure black canvas, max content width ~1280px centered. He
 ```css
 :root {
   /* Colors */
-  --color-void: #000000;
-  --color-bone-white: #ffffff;
-  --color-ash-gray: #9a9a9a;
-  --color-silver-mist: #bdbdbd;
-  --color-electric-iris: #8052ff;
-  --color-mint-signal: #4fe3c1;
-  --color-deep-verdant: #15846e;
-  --color-overlay: rgb(0 0 0 / 60%);
+  --color-bg: #f2f1ec;
+  --color-surface: rgb(210 210 210 / 55%);
+  --color-text: #111111;
+  --color-text-soft: #3d3d3d;
+  --color-muted: #6b6b6b;
+  --color-accent: #c4001a;
+  --color-overlay: rgb(242 241 236 / 85%);
 
   /* Typography — Font Families */
   --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -334,9 +343,9 @@ Full-bleed sections on pure black canvas, max content width ~1280px centered. He
   --radius-buttons: 24px;
 
   /* Surfaces */
-  --surface-void-canvas: #000000;
-  --surface-deep-verdant-tint: #15846e;
-  --surface-electric-iris: #8052ff;
+  --surface-cream-canvas: #f2f1ec;
+  --surface-panel: rgb(210 210 210 / 55%);
+  --surface-ink: #111111;
 }
 ```
 
@@ -345,14 +354,13 @@ Full-bleed sections on pure black canvas, max content width ~1280px centered. He
 ```css
 @theme {
   /* Colors */
-  --color-void: #000000;
-  --color-bone-white: #ffffff;
-  --color-ash-gray: #9a9a9a;
-  --color-silver-mist: #bdbdbd;
-  --color-electric-iris: #8052ff;
-  --color-mint-signal: #4fe3c1;
-  --color-deep-verdant: #15846e;
-  --color-overlay: rgb(0 0 0 / 60%);
+  --color-bg: #f2f1ec;
+  --color-surface: rgb(210 210 210 / 55%);
+  --color-text: #111111;
+  --color-text-soft: #3d3d3d;
+  --color-muted: #6b6b6b;
+  --color-accent: #c4001a;
+  --color-overlay: rgb(242 241 236 / 85%);
 
   /* Typography */
   --font-inter: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;

@@ -21,13 +21,12 @@ function color(hex: string, weight: number): PaletteColor {
   return { hex, rgb: rgb as [number, number, number], weight };
 }
 
-/** Constellation colors from DESIGN.md; the weights add up to 1. */
+/** Constellation colors (PRUEBA de paleta clara); the weights add up to 1. */
 export const PALETTE: readonly PaletteColor[] = [
-  color('#8052ff', 0.3), // Electric Iris
-  color('#4fe3c1', 0.25), // Mint Signal
-  color('#4f7bff', 0.2), // Pulse Blue
-  color('#e04bf0', 0.15), // Spark Magenta
-  color('#15846e', 0.1), // Deep Verdant
+  color('#c4001a', 0.4), // Red
+  color('#111111', 0.25), // Ink
+  color('#6b6b6b', 0.2), // Gray
+  color('#8f0013', 0.15), // Dark red
 ];
 
 /** Small seeded random generator: the same seed always gives the same sequence in 0..1. */
