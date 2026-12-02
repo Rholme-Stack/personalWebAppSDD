@@ -1,0 +1,119 @@
+<app-site-header [(menuOpen)]="menuOpen" />
+
+<main class="section" lang="es" [inert]="menuOpen()">
+  <h1>Dashboard</h1>
+
+  @if (data.isLoading()) {
+    <p class="message" role="status">Cargando datos…</p>
+  } @else if (data.error()) {
+    <div class="message" role="alert">
+      <p>No se pudieron cargar los datos.</p>
+      <button type="button" class="button-primary" (click)="data.reload()">Reintentar</button>
+    </div>
+  } @else if (data.hasValue()) {
+    @let stats = data.value();
+
+    <div class="blocks">
+      <section class="panel visits" aria-labelledby="visits-title">
+        <h2 id="visits-title">Accesos</h2>
+        <dl>
+          <div>
+            <dt>Hoy</dt>
+            <dd>{{ stats.visits.today }}</dd>
+          </div>
+          <div>
+            <dt>Últimos 7 días</dt>
+            <dd>{{ stats.visits.week }}</dd>
+          </div>
+          <div>
+            <dt>Últimos 30 días</dt>
+            <dd>{{ stats.visits.month }}</dd>
+          </div>
+          <div>
+            <dt>Desde siempre</dt>
+            <dd>{{ stats.visits.total }}</dd>
+          </div>
+        </dl>
+        @if (stats.visits.total === 0) {
+          <p class="empty">Aún no hay datos.</p>
+        }
+      </section>
+
+      <section class="panel" aria-labelledby="locations-title">
+        <h2 id="locations-title">Ubicaciones</h2>
+        @if (stats.locations.length > 0) {
+          <div class="table-scroll" role="region" aria-labelledby="locations-title" tabindex="0">
+            <table aria-labelledby="locations-title">
+              <thead>
+                <tr>
+                  <th scope="col">País</th>
+                  <th scope="col">Ciudad</th>
+                  <th scope="col" class="number">Accesos</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (location of stats.locations; track $index) {
+                  <tr>
+                    <td>{{ countryName(location.country) }}</td>
+                    <td>{{ location.city ?? '—' }}</td>
+                    <td class="number">{{ location.count }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="empty">Aún no hay datos.</p>
+        }
+      </section>
+
+      <section class="panel" aria-labelledby="clicks-title">
+        <h2 id="clicks-title">Clics por red</h2>
+        <div class="table-scroll" role="region" aria-labelledby="clicks-title" tabindex="0">
+          <table aria-labelledby="clicks-title">
+            <thead>
+              <tr>
+                <th scope="col">Red</th>
+                <th scope="col" class="number">Clics</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (total of stats.clickTotals; track total.network) {
+                <tr>
+                  <td>{{ networkLabel(total.network) }}</td>
+                  <td class="number">{{ total.count }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="latest-title">
+        <h2 id="latest-title">Últimos clics</h2>
+        @if (stats.latestClicks.length > 0) {
+          <div class="table-scroll" role="region" aria-labelledby="latest-title" tabindex="0">
+            <table aria-labelledby="latest-title">
+              <thead>
+                <tr>
+                  <th scope="col">Red</th>
+                  <th scope="col">Fecha</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (click of stats.latestClicks; track $index) {
+                  <tr>
+                    <td>{{ networkLabel(click.network) }}</td>
+                    <td>{{ formatDateTime(click.at) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="empty">Aún no hay datos.</p>
+        }
+      </section>
+    </div>
+  }
+</main>

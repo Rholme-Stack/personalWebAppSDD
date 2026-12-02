@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// Security rules of feature 008 (specs/008-panel-estadisticas/data-model.md).
+// This file is the source of truth: paste it whole into Firebase console -> Firestore -> Rules.
+// Anyone can create records with an exact shape; only the owner can read them; nobody deletes.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The UID is not a secret: knowing it gives no access. Replace it with the owner's UID
+    // (Authentication -> Users) before publishing.
+    function isOwner() {
+      return request.auth != null && request.auth.uid == 'j5HMgSs8LHXAgCXoZCfdecmyKht1';
+    }
+
+    function data() {
+      return request.resource.data;
+    }
+
+    function hasExactly(fields) {
+      return data().keys().hasAll(fields) && data().keys().hasOnly(fields);
+    }
+
+    function isCountry(value) {
+      return value == null || (value is string && value.matches('^[A-Z]{2}$'));
+    }
+
+    function isCity(value) {
+      return value == null || (value is string && value.size() >= 1 && value.size() <= 100);
+    }
+
+    match /visits/{visit} {
+      allow read: if isOwner();
+      allow create: if hasExactly(['at', 'country', 'city'])
+        && data().at == request.time
+        && isCountry(data().country)
+        && isCity(data().city);
+    }
+
+    match /locations/{location} {
+      allow read: if isOwner();
+      allow create: if hasExactly(['country', 'city', 'count'])
+        && data().count == 1
+        && isCountry(data().country)
+        && isCity(data().city);
+      allow update: if data().diff(resource.data).affectedKeys().hasOnly(['count'])
+        && data().count == resource.data.count + 1;
+    }
+
+    match /clicks/{click} {
+      allow read: if isOwner();
+      allow create: if hasExactly(['at', 'network'])
+        && data().at == request.time
+        && data().network in ['linkedin', 'github', 'instagram'];
+    }
+  }
+}

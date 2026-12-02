@@ -1,9 +1,15 @@
 import { TestBed } from '@angular/core/testing';
+import { provideFakeBackends } from '../../../testing/fake-backends';
 import { LanguageService } from '../../i18n/language.service';
 import { Lang } from '../../i18n/translations';
+import { TrackingService } from '../../stats/tracking.service';
 import { AboutMe } from './about-me';
 
 describe('AboutMe', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({ providers: provideFakeBackends() });
+  });
+
   async function render(lang: Lang) {
     TestBed.inject(LanguageService).setLang(lang);
     const fixture = TestBed.createComponent(AboutMe);
@@ -72,6 +78,21 @@ describe('AboutMe', () => {
       expect(link.getAttribute('target')).toBe('_blank');
       expect(link.getAttribute('rel')).toBe('noopener noreferrer');
     }
+  });
+
+  it('should record a click on each network without stopping the link', async () => {
+    const compiled = await render('en');
+    const recordClick = vi
+      .spyOn(TestBed.inject(TrackingService), 'recordClick')
+      .mockResolvedValue(undefined);
+    const links = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.social a'));
+    for (const link of links) {
+      const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+      link.dispatchEvent(click);
+      expect(click.defaultPrevented).toBe(false);
+    }
+    expect(recordClick.mock.calls).toEqual([['linkedin'], ['github'], ['instagram']]);
+    vi.restoreAllMocks();
   });
 
   it('should translate the social link labels', async () => {

@@ -1,8 +1,10 @@
 import { ViewportScroller } from '@angular/common';
 import { Component, ElementRef, computed, inject, model, viewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../auth/auth.service';
 import { LanguageService } from '../../i18n/language.service';
 import { LANGS, Lang } from '../../i18n/translations';
+import { TrackingService } from '../../stats/tracking.service';
 import { LINKEDIN, PROFILE } from '../profile';
 
 @Component({
@@ -21,9 +23,13 @@ export class SiteHeader {
 
   private readonly language = inject(LanguageService);
   private readonly scroller = inject(ViewportScroller);
+  private readonly auth = inject(AuthService);
+  private readonly tracking = inject(TrackingService);
+  private readonly router = inject(Router);
   private readonly menuButton = viewChild.required<ElementRef<HTMLElement>>('menuButton');
 
   protected readonly t = this.language.t;
+  protected readonly authStatus = this.auth.status;
   protected readonly lang = this.language.lang;
   protected readonly langs = LANGS;
   protected readonly langCode = computed(
@@ -46,6 +52,20 @@ export class SiteHeader {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  /** Does not wait or stop the link: it opens in a new tab while the click is saved (HU-2). */
+  protected trackContact(): void {
+    void this.tracking.recordClick(this.linkedin.network);
+  }
+
+  protected async signOut(): Promise<void> {
+    this.closeMenu();
+    try {
+      await this.auth.signOut();
+    } finally {
+      await this.router.navigateByUrl('/');
+    }
   }
 
   protected onEscape(event: Event): void {

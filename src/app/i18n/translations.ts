@@ -34,6 +34,8 @@ export interface Translations {
   };
   stack: { title: string };
   photos: { title: string; comingSoon: string };
+  /** At the end of the page: what is measured and how (HU-8). */
+  privacyNote: string;
 }
 
 const en: Translations = {
@@ -56,6 +58,8 @@ const en: Translations = {
   },
   stack: { title: 'Stack' },
   photos: { title: 'Photos', comingSoon: 'Coming soon' },
+  privacyNote:
+    'This site records visits anonymously: only the date, the country and the city, which an external service works out from the IP address. The IP address is not stored and no tracking cookies are used.',
 };
 
 const es: Translations = {
@@ -78,6 +82,8 @@ const es: Translations = {
   },
   stack: { title: 'Stack' },
   photos: { title: 'Fotos', comingSoon: 'Próximamente' },
+  privacyNote:
+    'Esta web registra visitas de forma anónima: solo la fecha, el país y la ciudad, que se obtienen de la IP con un servicio externo. La IP no se guarda y no se usan cookies de seguimiento.',
 };
 
 const ptBR: Translations = {
@@ -100,6 +106,8 @@ const ptBR: Translations = {
   },
   stack: { title: 'Stack' },
   photos: { title: 'Fotos', comingSoon: 'Em breve' },
+  privacyNote:
+    'Este site registra visitas de forma anônima: apenas a data, o país e a cidade, obtidos a partir do IP por um serviço externo. O IP não é armazenado e não são usados cookies de rastreamento.',
 };
 
 export const TRANSLATIONS: Record<Lang, Translations> = { en, es, 'pt-BR': ptBR };

@@ -73,6 +73,18 @@ html:has(app-site-header.menu-open) {
   overflow: hidden;
 }
 
+/* With the menu open the text fades more than the constellation, so the options read well on top.
+   Global because every page with the header (landing, login, dashboard) has its own main. */
+main[inert] {
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    transition: opacity 200ms ease-out;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

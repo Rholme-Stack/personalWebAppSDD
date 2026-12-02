@@ -146,19 +146,33 @@ option {
   list-style: none;
 }
 
-.menu a {
+.menu a,
+.menu button {
   display: inline-block;
   padding: var(--spacing-6) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   font-size: clamp(3rem, 8vw, 4.875rem);
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--tracking-display);
   line-height: 1.1;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .menu a:hover,
-.menu a:focus-visible {
+.menu a:focus-visible,
+.menu button:hover,
+.menu button:focus-visible {
   color: var(--color-accent);
+}
+
+/* The session options sit a little apart from the sections. */
+.menu li:not(:has(.session)) + li:has(.session) {
+  margin-top: var(--spacing-36);
 }
 
 @keyframes menu-fade {

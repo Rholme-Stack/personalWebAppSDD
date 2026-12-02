@@ -1,0 +1,109 @@
+h1 {
+  margin: 0 0 var(--spacing-36);
+  font-size: var(--text-heading);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin: 0 0 var(--spacing-18);
+  font-size: var(--text-heading-xs);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.message {
+  color: var(--color-text-soft);
+}
+
+.message p {
+  margin: 0 0 var(--spacing-18);
+}
+
+.blocks {
+  display: grid;
+  gap: var(--spacing-24);
+}
+
+/* Graphite, not gray: #6b6b6b on the panel would fall below AA. */
+.empty {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+/* Visits: 2 × 2 on mobile, one row from 768px. */
+.visits dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-24) var(--spacing-12);
+  margin: 0;
+}
+
+.visits dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--spacing-6);
+}
+
+.visits dt {
+  color: var(--color-text-soft);
+  font-size: var(--text-nav-label);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-nav-label);
+  text-transform: uppercase;
+}
+
+.visits dd {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 3rem);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.visits .empty {
+  margin-top: var(--spacing-24);
+}
+
+@media (min-width: 768px) {
+  .visits dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Tables never stretch the page: they scroll inside, also with the keyboard (focusable region). */
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: var(--spacing-12) var(--spacing-12) var(--spacing-12) 0;
+  border-bottom: 1px solid rgb(17 17 17 / 15%);
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--color-text-soft);
+  font-size: var(--text-nav-label);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-nav-label);
+  text-transform: uppercase;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.number {
+  padding-right: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

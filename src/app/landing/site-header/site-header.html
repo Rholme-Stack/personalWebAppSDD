@@ -21,6 +21,7 @@
     target="_blank"
     rel="noopener noreferrer"
     [attr.aria-label]="t().nav.contactLabel"
+    (click)="trackContact()"
   >
     {{ t().nav.contact }}
     <img class="contact-icon" [src]="linkedin.icon" alt="" width="16" height="16" />
@@ -57,6 +58,25 @@
       <li>
         <a routerLink="/" fragment="photos" (click)="closeMenu()">{{ t().nav.photos }}</a>
       </li>
+      <!-- Not translated: "Login" and "Dashboard" are the same in the three languages, and only
+           the owner, whose dashboard is in Spanish, sees "Cerrar sesión" (HU-3, HU-7). -->
+      @switch (authStatus()) {
+        @case ('signedOut') {
+          <li>
+            <a class="session" routerLink="/login" (click)="closeMenu()">Login</a>
+          </li>
+        }
+        @case ('signedIn') {
+          <li>
+            <a class="session" routerLink="/dashboard" (click)="closeMenu()">Dashboard</a>
+          </li>
+          <li>
+            <button type="button" class="session" lang="es" (click)="signOut()">
+              Cerrar sesión
+            </button>
+          </li>
+        }
+      }
     </ul>
   </nav>
 }

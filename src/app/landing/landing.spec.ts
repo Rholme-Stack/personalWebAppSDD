@@ -1,6 +1,7 @@
 import { DeferBlockBehavior, DeferBlockState, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
+import { provideFakeBackends } from '../../testing/fake-backends';
 import { LanguageService } from '../i18n/language.service';
 import { Lang } from '../i18n/translations';
 import { Landing } from './landing';
@@ -9,7 +10,7 @@ describe('Landing', () => {
   async function render() {
     await TestBed.configureTestingModule({
       imports: [Landing],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideFakeBackends()],
       deferBlockBehavior: DeferBlockBehavior.Manual,
     }).compileComponents();
     TestBed.inject(LanguageService).setLang('en');
@@ -44,6 +45,21 @@ describe('Landing', () => {
     for (const selector of ['app-about-me', 'app-stack', 'app-photos']) {
       expect(compiled.querySelector(`main ${selector}`)).not.toBeNull();
     }
+  });
+
+  it.each<[Lang, string]>([
+    ['en', 'This site records visits anonymously'],
+    ['es', 'Esta web registra visitas de forma anónima'],
+    ['pt-BR', 'Este site registra visitas de forma anônima'],
+  ])('should end the page with the privacy note in %s', async (lang, start) => {
+    const fixture = await render();
+    TestBed.inject(LanguageService).setLang(lang);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const note = compiled.querySelector('main > .privacy-note');
+    expect(note?.textContent?.trim().startsWith(start)).toBe(true);
+    expect(note?.textContent).toMatch(/IP/);
+    expect(compiled.querySelector('main')?.lastElementChild).toBe(note);
   });
 
   it('should not have a contact section or form', async () => {

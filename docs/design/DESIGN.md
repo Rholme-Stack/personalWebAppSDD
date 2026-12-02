@@ -176,6 +176,8 @@ Cream background, the same as the page, so the bar blends into it. One row at ev
 
 Covers 100% of the screen, behind the bar (which stays visible and usable) and in front of the page. Background: `--color-overlay` (translucent cream), no blur, so the constellation keeps moving in view; the page text behind also fades to 40% so it does not compete with the options. Options stacked on the left at the page edge, vertically centered, clamp(48px, 8vw, 78px) Inter weight 400 ink with -0.04em tracking; red on hover and focus. Closes with the X, Escape, the logo or by choosing an option. While open, the page behind does not scroll and is inert. 200ms fade in and out; none with `prefers-reduced-motion`.
 
+**Session options (feature 008):** after the sections and 36px apart, in the same type: "Login" without a session; "Dashboard" and "Cerrar sesión" (a button, `lang="es"`) for the owner. They are never translated, and none is shown until the session is known, so the owner never sees "Login" flash.
+
 ### Stack List
 **Role:** Technologies Rodrigo works with
 
@@ -185,6 +187,25 @@ Horizontal row (wraps on mobile) of items, each one a 48px monochrome ink logo a
 **Role:** Placeholder for the future Instagram photo carousel
 
 Section headline like the rest, and below it the "Coming soon" message as described in Carousel Navigation Dot → Current state.
+
+### Privacy Note
+**Role:** Tells visitors what is measured (feature 008)
+
+The last line of the landing page, inside the page gutters: 14px Inter weight 400 in #6b6b6b on cream (≈4.7:1, AA), 24px above and 36px below. Translated like the rest of the site. No box, no icon, no action to take: it never covers content.
+
+### Login Form
+**Role:** The owner's sign-in page (`/login`), always in Spanish
+
+Same header as the landing page, no constellation. Heading "Login" in the section heading size, then a single 400px-wide column: label in 14px uppercase weight 600 above each field; fields with a 1px #6b6b6b border, 12px radius (`--radius-field`), 12px padding, 16px text (so phones do not zoom) on a transparent background. After the first try, an invalid field gets a red border and a 14px red message below it (#c4001a, 5.5:1 on cream), and the focus goes to the first one. Sign-in errors appear in red above the button. The submit button is the Primary Action Button ("Entrar"), at 60% opacity while sending.
+
+### Stats Dashboard
+**Role:** The owner's private figures (`/dashboard`), always in Spanish
+
+Same header as the landing page, no constellation. Four Section Panels stacked 24px apart, each with a 27px heading:
+- **Accesos:** four figures (Hoy, Últimos 7 días, Últimos 30 días, Desde siempre) in a 2 × 2 grid on mobile and one row from 768px; number at clamp(36px, 6vw, 48px) weight 400 with tabular figures, label below in 14px uppercase weight 600 graphite.
+- **Ubicaciones, Clics por red, Últimos clics:** plain tables, full width, 12px cell padding, a 1px ink line at 15% between rows, headers in 14px uppercase weight 600 graphite, numbers right-aligned with tabular figures. Each table sits in a region that scrolls sideways (and can be focused with the keyboard) instead of widening the page.
+- Text that is not a figure on the panel uses graphite #3d3d3d: #6b6b6b would fall below AA there.
+- States: "Cargando datos…" while loading; on failure a message and a Primary Action Button "Reintentar"; empty blocks say "Aún no hay datos.".
 
 ### Ambient Particle Field
 **Role:** Decorative scattered triangle glyphs
@@ -220,7 +241,7 @@ Small triangles in the constellation palette (#c4001a red, #111111 ink, #6b6b6b 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
 | 0 | Cream Canvas | `#f2f1ec` | Full-page background and header bar |
-| 1 | Panel | `rgb(210 210 210 / 55%)` | Reading sections (About Me, Stack), over the constellation |
+| 1 | Panel | `rgb(210 210 210 / 55%)` | Reading sections (About Me, Stack), over the constellation; the blocks of the Stats Dashboard |
 | 2 | Ink | `#111111` | Highest surface — the filled primary button only |
 
 ## Elevation

@@ -24,3 +24,5 @@ No hace falta para decisiones pequeñas (nombres, estilos, detalles locales).
 | [0002](./0002-i18n-servicio-propio-con-signals.md) | i18n con servicio propio y signals | Aceptado |
 | [0003](./0003-constelacion-webgl2-sin-libreria.md) | Constelación con WebGL2, sin librería 3D | Aceptado |
 | [0004](./0004-generar-busto-en-local-con-python.md) | Generar el busto en local con Python | Aceptado |
+| [0005](./0005-firebase-sdk-oficial-en-diferido.md) | Firebase con el SDK oficial, cargado en diferido | Aceptado |
+| [0006](./0006-geolocalizacion-con-geojs.md) | Geolocalización por IP con GeoJS desde el navegador | Aceptado |

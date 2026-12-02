@@ -1,8 +1,10 @@
 import { ViewportScroller } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
+import { FakeFirebaseGateway, provideFakeBackends } from '../../../testing/fake-backends';
 import { LanguageService } from '../../i18n/language.service';
 import { Lang } from '../../i18n/translations';
+import { TrackingService } from '../../stats/tracking.service';
 import { SiteHeader } from './site-header';
 
 describe('SiteHeader', () => {
@@ -14,7 +16,7 @@ describe('SiteHeader', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SiteHeader],
-      providers: [provideRouter([])],
+      providers: [provideRouter([]), provideFakeBackends()],
     }).compileComponents();
 
     language = TestBed.inject(LanguageService);
@@ -115,6 +117,16 @@ describe('SiteHeader', () => {
     expect(icon?.getAttribute('alt')).toBe('');
     expect(contact.lastElementChild).toBe(icon);
     expect(icon?.previousSibling?.textContent?.trim()).toBe('Contact');
+  });
+
+  it('should record a LinkedIn click from the contact button, without stopping the link', () => {
+    const recordClick = vi
+      .spyOn(TestBed.inject(TrackingService), 'recordClick')
+      .mockResolvedValue(undefined);
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    compiled.querySelector('a.contact')!.dispatchEvent(click);
+    expect(recordClick).toHaveBeenCalledWith('linkedin');
+    expect(click.defaultPrevented).toBe(false);
   });
 
   it.each<[Lang, string, string]>([
@@ -235,5 +247,104 @@ describe('SiteHeader', () => {
       expect(menuButton().getAttribute('aria-expanded')).toBe('true');
       expect(menuLinks().map((a) => a.textContent?.trim())).toEqual(['Sobre mí', 'Stack', 'Fotos']);
     });
+  });
+});
+
+describe('SiteHeader session options', () => {
+  let fixture: ComponentFixture<SiteHeader>;
+  let compiled: HTMLElement;
+  let gateway: FakeFirebaseGateway;
+
+  async function render(setUp?: (fake: FakeFirebaseGateway) => void) {
+    gateway = new FakeFirebaseGateway();
+    setUp?.(gateway);
+    await TestBed.configureTestingModule({
+      imports: [SiteHeader],
+      providers: [
+        provideRouter([
+          { path: 'login', children: [] },
+          { path: 'dashboard', children: [] },
+        ]),
+        provideFakeBackends(gateway),
+      ],
+    }).compileComponents();
+    TestBed.inject(LanguageService).setLang('en');
+    vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition').mockImplementation(() => {});
+    fixture = TestBed.createComponent(SiteHeader);
+    compiled = fixture.nativeElement as HTMLElement;
+    await fixture.whenStable();
+    compiled.querySelector<HTMLButtonElement>('button.menu-button')!.click();
+    await fixture.whenStable();
+  }
+
+  afterEach(() => {
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  function sessionOptions() {
+    return Array.from(compiled.querySelectorAll<HTMLElement>('.menu .session')).map((option) => [
+      option.tagName.toLowerCase(),
+      option.textContent?.trim(),
+      option.getAttribute('href'),
+    ]);
+  }
+
+  it('should offer nothing about the session until it is known', async () => {
+    await render((fake) => vi.spyOn(fake, 'watchUser').mockReturnValue(new Promise(() => {})));
+    expect(sessionOptions()).toEqual([]);
+  });
+
+  it('should offer "Login" without a session', async () => {
+    await render();
+    expect(sessionOptions()).toEqual([['a', 'Login', '/login']]);
+  });
+
+  it('should offer "Dashboard" and "Cerrar sesión", and no "Login", with a session', async () => {
+    await render((fake) => (fake.signedIn = true));
+    expect(sessionOptions()).toEqual([
+      ['a', 'Dashboard', '/dashboard'],
+      ['button', 'Cerrar sesión', null],
+    ]);
+    expect(compiled.querySelector('.menu button.session')?.getAttribute('lang')).toBe('es');
+  });
+
+  it('should keep the same options in every language', async () => {
+    await render((fake) => (fake.signedIn = true));
+    TestBed.inject(LanguageService).setLang('pt-BR');
+    await fixture.whenStable();
+    expect(sessionOptions().map((option) => option[1])).toEqual(['Dashboard', 'Cerrar sesión']);
+  });
+
+  it('should follow the session when it changes', async () => {
+    await render();
+    gateway.emit(true);
+    await fixture.whenStable();
+    expect(sessionOptions().map((option) => option[1])).toEqual(['Dashboard', 'Cerrar sesión']);
+  });
+
+  it('should close the menu when "Login" is chosen', async () => {
+    await render();
+    compiled.querySelector<HTMLElement>('.menu a.session')!.click();
+    await fixture.whenStable();
+    expect(fixture.componentInstance.menuOpen()).toBe(false);
+  });
+
+  it('should sign out, close the menu, go home and offer "Login" again', async () => {
+    await render((fake) => (fake.signedIn = true));
+    const signOut = vi.spyOn(gateway, 'signOut');
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+
+    compiled.querySelector<HTMLButtonElement>('.menu button.session')!.click();
+    await fixture.whenStable();
+    await new Promise((resolve) => setTimeout(resolve));
+
+    expect(signOut).toHaveBeenCalled();
+    expect(navigate).toHaveBeenCalledWith('/');
+    expect(fixture.componentInstance.menuOpen()).toBe(false);
+
+    compiled.querySelector<HTMLButtonElement>('button.menu-button')!.click();
+    await fixture.whenStable();
+    expect(sessionOptions()).toEqual([['a', 'Login', '/login']]);
   });
 });
