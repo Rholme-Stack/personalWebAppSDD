@@ -22,6 +22,7 @@ const DATA: DashboardData = {
     { network: 'instagram', at: new Date(2026, 11, 2, 21, 5) },
     { network: 'linkedin', at: new Date(2026, 11, 1, 9, 30) },
   ],
+  gallery: { updatedAt: new Date(2026, 11, 4, 18, 40), token: { kind: 'ok', days: 45 } },
 };
 
 const EMPTY: DashboardData = {
@@ -33,6 +34,7 @@ const EMPTY: DashboardData = {
     { network: 'instagram', count: 0 },
   ],
   latestClicks: [],
+  gallery: null,
 };
 
 describe('Dashboard', () => {
@@ -157,10 +159,80 @@ describe('Dashboard', () => {
     );
     expect(values).toEqual(['0', '0', '0', '0']);
     expect(rows('clicks-title').map((row) => row[1])).toEqual(['0', '0', '0']);
-    expect(compiled.querySelectorAll('.empty').length).toBe(3);
+    // Visits, locations, latest clicks and the gallery (009) say so.
+    expect(compiled.querySelectorAll('.empty').length).toBe(4);
     expect(text('.visits .empty')).toBe('Aún no hay datos.');
     expect(compiled.querySelector('table[aria-labelledby="locations-title"]')).toBeNull();
     expect(compiled.querySelector('table[aria-labelledby="latest-title"]')).toBeNull();
+  });
+
+  // Feature 009, HU-7.
+  describe('Instagram gallery block', () => {
+    function galleryTerms() {
+      return Array.from(compiled.querySelectorAll('.gallery dl > div')).map((item) => [
+        item.querySelector('dt')?.textContent?.trim(),
+        item.querySelector('dd')?.textContent?.replace(/\s+/g, ' ').trim(),
+      ]);
+    }
+
+    function withGallery(gallery: DashboardData['gallery']): DashboardData {
+      return { ...DATA, gallery };
+    }
+
+    it('should be a named section', async () => {
+      await render(() => load.mockResolvedValue(DATA));
+      const section = compiled.querySelector('section.gallery')!;
+      expect(section.getAttribute('aria-labelledby')).toBe('gallery-title');
+      expect(text('#gallery-title')).toBe('Galería de Instagram');
+    });
+
+    it('should show the last update and the days left, without warnings', async () => {
+      await render(() => load.mockResolvedValue(DATA));
+      expect(galleryTerms()).toEqual([
+        ['Última actualización', '4 dic 2026, 18:40'],
+        ['Token', '45 días'],
+      ]);
+      expect(compiled.querySelector('.gallery .warning')).toBeNull();
+      expect(compiled.querySelector('.gallery .highlight')).toBeNull();
+    });
+
+    it('should say "1 día" in singular', async () => {
+      const gallery = {
+        updatedAt: new Date(2026, 11, 4, 18, 40),
+        token: { kind: 'warning', days: 1 },
+      } as const;
+      await render(() => load.mockResolvedValue(withGallery(gallery)));
+      expect(galleryTerms()[1]).toEqual(['Token', '1 día']);
+    });
+
+    it('should highlight the days and warn with 10 days or fewer', async () => {
+      const gallery = {
+        updatedAt: new Date(2026, 11, 4, 18, 40),
+        token: { kind: 'warning', days: 3 },
+      } as const;
+      await render(() => load.mockResolvedValue(withGallery(gallery)));
+      expect(galleryTerms()[1]).toEqual(['Token', '3 días']);
+      expect(compiled.querySelector('.gallery dd.highlight')).not.toBeNull();
+      expect(text('.gallery .warning')).toBe('Actualiza la galería para renovar el token');
+    });
+
+    it('should say "Caducado" and ask for a new token once it has expired', async () => {
+      const gallery = {
+        updatedAt: new Date(2026, 10, 1, 10, 0),
+        token: { kind: 'expired' },
+      } as const;
+      await render(() => load.mockResolvedValue(withGallery(gallery)));
+      expect(galleryTerms()[1]).toEqual(['Token', 'Caducado']);
+      expect(compiled.querySelector('.gallery dd.highlight')).not.toBeNull();
+      expect(text('.gallery .warning')).toBe('Genera un token nuevo y actualiza la galería');
+    });
+
+    it('should say it was never updated, without days', async () => {
+      await render(() => load.mockResolvedValue(withGallery(null)));
+      expect(text('.gallery .empty')).toBe('Sin actualizar todavía.');
+      expect(compiled.querySelector('.gallery dl')).toBeNull();
+      expect(compiled.querySelector('.gallery .warning')).toBeNull();
+    });
   });
 
   it('should let the tables scroll with the keyboard, each one named after its title', async () => {

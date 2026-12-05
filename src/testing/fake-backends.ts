@@ -1,7 +1,7 @@
 import { Provider } from '@angular/core';
 import { FirebaseGateway } from '../app/firebase/firebase.gateway';
 import { GeoService, UNKNOWN_LOCATION } from '../app/stats/geo.service';
-import { ClickRecord, Location, LocationCount, Network } from '../app/stats/stats';
+import { ClickRecord, GalleryStatus, Location, LocationCount, Network } from '../app/stats/stats';
 
 type PublicApi<T> = { [K in keyof T]: T[K] };
 
@@ -53,6 +53,11 @@ export class FakeFirebaseGateway implements PublicApi<FirebaseGateway> {
 
   async readLatestClicks(_max: number): Promise<ClickRecord[]> {
     return [];
+  }
+
+  /** The gallery was never updated (feature 009). */
+  async readGalleryStatus(): Promise<GalleryStatus | null> {
+    return null;
   }
 }
 

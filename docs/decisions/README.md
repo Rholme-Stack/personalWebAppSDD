@@ -26,3 +26,4 @@ No hace falta para decisiones pequeñas (nombres, estilos, detalles locales).
 | [0004](./0004-generar-busto-en-local-con-python.md) | Generar el busto en local con Python | Aceptado |
 | [0005](./0005-firebase-sdk-oficial-en-diferido.md) | Firebase con el SDK oficial, cargado en diferido | Aceptado |
 | [0006](./0006-geolocalizacion-con-geojs.md) | Geolocalización por IP con GeoJS desde el navegador | Aceptado |
+| [0007](./0007-galeria-instagram-generada-en-local.md) | Galería de Instagram generada en local | Aceptado |

@@ -6,6 +6,7 @@ import {
   networkLabel,
   periodStarts,
   sortLocations,
+  tokenState,
 } from './stats';
 
 describe('stats', () => {
@@ -82,5 +83,37 @@ describe('stats', () => {
   it('should list the three networks and name them like the links', () => {
     expect(NETWORKS).toEqual(['linkedin', 'github', 'instagram']);
     expect(NETWORKS.map(networkLabel)).toEqual(['LinkedIn', 'GitHub', 'Instagram']);
+  });
+
+  // Feature 009, HU-7.
+  describe('tokenState', () => {
+    const DAY = 24 * 60 * 60 * 1000;
+    const now = new Date(2026, 11, 5, 12, 0);
+    const inDays = (days: number) => new Date(now.getTime() + days * DAY);
+
+    it('should be fine with more than 10 days left', () => {
+      expect(tokenState(inDays(11), now)).toEqual({ kind: 'ok', days: 11 });
+      expect(tokenState(inDays(60), now)).toEqual({ kind: 'ok', days: 60 });
+    });
+
+    it('should warn with 10 days or fewer', () => {
+      expect(tokenState(inDays(10), now)).toEqual({ kind: 'warning', days: 10 });
+      expect(tokenState(inDays(1), now)).toEqual({ kind: 'warning', days: 1 });
+    });
+
+    it('should round the days down', () => {
+      expect(tokenState(inDays(9 + 20 / 24), now)).toEqual({ kind: 'warning', days: 9 });
+      expect(tokenState(inDays(10.9), now)).toEqual({ kind: 'warning', days: 10 });
+      expect(tokenState(inDays(11.9), now)).toEqual({ kind: 'ok', days: 11 });
+    });
+
+    it('should warn with 0 days when less than one day is left', () => {
+      expect(tokenState(inDays(0.5), now)).toEqual({ kind: 'warning', days: 0 });
+    });
+
+    it('should be expired from the moment it expires', () => {
+      expect(tokenState(now, now)).toEqual({ kind: 'expired' });
+      expect(tokenState(inDays(-3), now)).toEqual({ kind: 'expired' });
+    });
   });
 });

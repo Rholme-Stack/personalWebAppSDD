@@ -1,0 +1,33 @@
+<dialog
+  #dialog
+  class="viewer"
+  [attr.aria-label]="post()?.alt ?? t().photos.defaultAlt"
+  (close)="closed.emit()"
+  (click)="closeFromBackdrop($event)"
+>
+  @if (post(); as post) {
+    <div class="content">
+      <button
+        type="button"
+        class="close"
+        [attr.aria-label]="t().photos.close"
+        (click)="dialog.close()"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path
+            d="M6 6l12 12M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+      <figure>
+        <img [src]="post.image" [alt]="post.alt ?? t().photos.defaultAlt" />
+        @if (post.caption) {
+          <figcaption class="caption" [textContent]="post.caption"></figcaption>
+        }
+      </figure>
+    </div>
+  }
+</dialog>

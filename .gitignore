@@ -53,3 +53,8 @@ Thumbs.db
 
 # Firebase web config: kept only on this machine. Template: firebase-config.example.ts
 /src/app/firebase/firebase-config.ts
+
+# Instagram gallery (feature 009): generated locally by tools/instagram, never committed (ADR 0007).
+# The token is not here: it lives outside the project, in ~/.personal-web-app/instagram.json.
+/public/instagram/
+/tools/instagram/.work/

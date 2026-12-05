@@ -19,6 +19,7 @@ import {
   collection,
   doc,
   getCount,
+  getDoc,
   getDocs,
   getFirestore,
   increment,
@@ -29,7 +30,14 @@ import {
   where,
   writeBatch,
 } from 'firebase/firestore/lite';
-import { ClickRecord, Location, LocationCount, Network, locationId } from '../stats/stats';
+import {
+  ClickRecord,
+  GalleryStatus,
+  Location,
+  LocationCount,
+  Network,
+  locationId,
+} from '../stats/stats';
 import { FIREBASE_CONFIG } from './firebase-config';
 
 // A failed record (an ad blocker, no connection) is expected and must not fill the visitor's
@@ -91,6 +99,18 @@ export async function readLocations(): Promise<LocationCount[]> {
     city: document.get('city') ?? null,
     count: document.get('count') ?? 0,
   }));
+}
+
+/** Feature 009: dates written by tools/instagram. Null if the gallery was never updated. */
+export async function readGalleryStatus(): Promise<GalleryStatus | null> {
+  const snapshot = await getDoc(doc(db, 'instagram', 'status'));
+  if (!snapshot.exists()) {
+    return null;
+  }
+  return {
+    updatedAt: (snapshot.get('updatedAt') as Timestamp).toDate(),
+    tokenExpiresAt: (snapshot.get('tokenExpiresAt') as Timestamp).toDate(),
+  };
 }
 
 export async function readLatestClicks(max: number): Promise<ClickRecord[]> {

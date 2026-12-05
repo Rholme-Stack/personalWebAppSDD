@@ -1,10 +1,16 @@
-.coming-soon {
-  margin: 0;
-  padding: var(--spacing-60) 0;
-  color: var(--color-muted);
-  font-size: var(--text-nav-label);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--tracking-nav-label);
-  text-align: center;
-  text-transform: uppercase;
+/* Roughly the height of the strip (pause button + one card with three lines), so the page does
+   not jump when it loads. The strip uses it too while posts.json arrives. */
+:host {
+  display: block;
+  --gallery-height: 480px;
+}
+
+@media (min-width: 768px) {
+  :host {
+    --gallery-height: 530px;
+  }
+}
+
+.strip-placeholder {
+  min-height: var(--gallery-height);
 }

@@ -33,7 +33,26 @@ export interface Translations {
     socialLabel: (label: string) => string;
   };
   stack: { title: string };
-  photos: { title: string; comingSoon: string };
+  /** Instagram gallery (feature 009). The captions come from Instagram and are never translated. */
+  photos: {
+    title: string;
+    comingSoon: string;
+    /** Accessible name of the strip. */
+    regionLabel: string;
+    /** Read by screen readers before each post. */
+    postLabel: (position: number, total: number) => string;
+    seeMore: string;
+    seeLess: string;
+    pause: string;
+    resume: string;
+    previous: string;
+    next: string;
+    /** Accessible name of the button over each photo: the action, then the description. */
+    enlarge: (description: string) => string;
+    close: string;
+    /** When Instagram gives no description of the photo. */
+    defaultAlt: string;
+  };
   /** At the end of the page: what is measured and how (HU-8). */
   privacyNote: string;
 }
@@ -57,7 +76,21 @@ const en: Translations = {
     socialLabel: (label) => `Rodrigo Holme on ${label} (opens in a new tab)`,
   },
   stack: { title: 'Stack' },
-  photos: { title: 'Photos', comingSoon: 'Coming soon' },
+  photos: {
+    title: 'Photos',
+    comingSoon: 'Coming soon',
+    regionLabel: 'Instagram photos',
+    postLabel: (position, total) => `Post ${position} of ${total}`,
+    seeMore: 'See more',
+    seeLess: 'See less',
+    pause: 'Pause',
+    resume: 'Resume',
+    previous: 'Previous photo',
+    next: 'Next photo',
+    enlarge: (description) => `Enlarge photo: ${description}`,
+    close: 'Close',
+    defaultAlt: 'Photo of Rodrigo on Instagram',
+  },
   privacyNote:
     'This site records visits anonymously: only the date, the country and the city, which an external service works out from the IP address. The IP address is not stored and no tracking cookies are used.',
 };
@@ -81,7 +114,21 @@ const es: Translations = {
     socialLabel: (label) => `Rodrigo Holme en ${label} (se abre en una pestaña nueva)`,
   },
   stack: { title: 'Stack' },
-  photos: { title: 'Fotos', comingSoon: 'Próximamente' },
+  photos: {
+    title: 'Fotos',
+    comingSoon: 'Próximamente',
+    regionLabel: 'Fotos de Instagram',
+    postLabel: (position, total) => `Publicación ${position} de ${total}`,
+    seeMore: 'Ver más',
+    seeLess: 'Ver menos',
+    pause: 'Pausar',
+    resume: 'Reanudar',
+    previous: 'Foto anterior',
+    next: 'Foto siguiente',
+    enlarge: (description) => `Ampliar foto: ${description}`,
+    close: 'Cerrar',
+    defaultAlt: 'Foto de Rodrigo en Instagram',
+  },
   privacyNote:
     'Esta web registra visitas de forma anónima: solo la fecha, el país y la ciudad, que se obtienen de la IP con un servicio externo. La IP no se guarda y no se usan cookies de seguimiento.',
 };
@@ -105,7 +152,21 @@ const ptBR: Translations = {
     socialLabel: (label) => `Rodrigo Holme no ${label} (abre em uma nova aba)`,
   },
   stack: { title: 'Stack' },
-  photos: { title: 'Fotos', comingSoon: 'Em breve' },
+  photos: {
+    title: 'Fotos',
+    comingSoon: 'Em breve',
+    regionLabel: 'Fotos do Instagram',
+    postLabel: (position, total) => `Publicação ${position} de ${total}`,
+    seeMore: 'Ver mais',
+    seeLess: 'Ver menos',
+    pause: 'Pausar',
+    resume: 'Retomar',
+    previous: 'Foto anterior',
+    next: 'Próxima foto',
+    enlarge: (description) => `Ampliar foto: ${description}`,
+    close: 'Fechar',
+    defaultAlt: 'Foto do Rodrigo no Instagram',
+  },
   privacyNote:
     'Este site registra visitas de forma anônima: apenas a data, o país e a cidade, obtidos a partir do IP por um serviço externo. O IP não é armazenado e não são usados cookies de rastreamento.',
 };

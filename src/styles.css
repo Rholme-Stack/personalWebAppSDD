@@ -180,3 +180,8 @@ a {
 .button-primary:hover {
   background: var(--color-accent);
 }
+
+/* While a photo of the gallery is enlarged (009, HU-4), the page behind does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

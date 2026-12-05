@@ -122,14 +122,27 @@ Sits inside a Section Panel together with the section title. Large rounded-recta
 ### Section Panel
 **Role:** Keeps reading sections clear of the constellation
 
-A light gray translucent card (`--color-surface`, neutral gray `rgb(210 210 210)` at 55% over cream) holding a whole section, title included: About Me and Stack. 24px radius (the same as the portrait), 24px padding on mobile and 36px from 768px, no border, no shadow and no blur — the particles behind keep about half their strength, so the constellation still shows through without crossing the text, while around the panel it keeps its full strength. It stays inside the page gutters at every width. The hero and Photos have no panel.
+A light gray translucent card (`--color-surface`, neutral gray `rgb(210 210 210)` at 55% over cream) holding a whole section, title included: About Me and Stack. 24px radius (the same as the portrait), 24px padding on mobile and 36px from 768px, no border, no shadow and no blur — the particles behind keep about half their strength, so the constellation still shows through without crossing the text, while around the panel it keeps its full strength. It stays inside the page gutters at every width. The hero and Photos have no panel; in Photos, each Post Card is a small one.
 
-### Carousel Navigation Dot
-**Role:** Indicator for slide position in the personal photo carousel (my Instagram images)
+### Instagram Strip
+**Role:** Rodrigo's latest 18 Instagram posts, passing by themselves from right to left (feature 009)
 
-Small filled circle ~8px diameter, #c4001a red for active state. Inactive dots are dimmer or omitted. Padding is minimal — sits directly in the content flow without a container.
+A single row of Post Cards that scrolls sideways inside the page gutters, never widening the page. It moves on its own at a slow, steady ~30px/s and loops without a visible jump. The finger, the wheel and the keyboard move it too. No scrollbar, no dots: the movement itself shows there is more.
+- **Stops** while touched (then waits 3s), under the mouse, with the keyboard inside, with a caption expanded or a photo enlarged, and off screen.
+- **Pause button**, above the row on the right: an outline pill (1px ink border, transparent, 14px uppercase weight 600, 44px high) reading "Pausar"/"Reanudar", filled ink with cream text on hover.
+- **Arrows**, from 768px only: 44px ink circles with a cream chevron, over the left and right edges of the row and centred on the photos; red on hover (cream on ink ≈ 17:1).
+- **Reduced motion:** no movement and no pause button; a plain row that scrolls by hand.
+- **Empty state:** with no posts, only the message "Coming soon", centered, in 14px uppercase Inter weight 600 with 0.025em tracking, color #6b6b6b.
 
-**Current state — Coming soon:** until the Instagram images are added, the carousel area shows only the message "Coming soon", centered, in 14px uppercase Inter weight 600 with 0.025em tracking, color #6b6b6b. No dots, no arrows, no placeholder images.
+### Post Card
+**Role:** One Instagram post inside the Instagram Strip
+
+A Section Panel in miniature: `--color-surface`, 24px radius, 12px padding, 240px wide on mobile (the next card peeks in at 360px) and 280px from 768px, 18px/24px apart. On top, the photo cropped to 4:5 with a 12px radius; it is a button that enlarges it (zoom-in cursor). Below, the caption as on Instagram (line breaks, emojis and hashtags as plain text) in 18px weight 200 graphite (8.2:1 on the card), cut to three lines with an ellipsis. Longer captions get a "Ver más"/"Ver menos" text button: 14px uppercase weight 600 ink, underlined, red on hover. No comments, likes or dates.
+
+### Photo Viewer
+**Role:** An enlarged post, over the page
+
+A modal dialog up to 720px wide (18px from the screen edges on mobile) on cream with a 24px radius, over an ink backdrop at 75%. The photo fills the width without cropping (up to 70% of the screen height, on ink), and below it the whole caption in graphite (≈9.6:1 on cream), scrolling if it is long. The close button is a 44px ink circle with a cream ×, top right, red on hover. It closes with that button, Esc or a click outside; the page behind does not scroll meanwhile.
 
 ### Hero Constellation Visualization
 **Role:** Signature brand imagery — 3D particle bust of Rodrigo
@@ -183,10 +196,10 @@ Covers 100% of the screen, behind the bar (which stays visible and usable) and i
 
 Horizontal row (wraps on mobile) of items, each one a 48px monochrome ink logo above its name in 18px Inter weight 400, ink. 36px gap between items. The title and the row sit on a Section Panel; no borders around the items.
 
-### Photos Section (Coming soon)
-**Role:** Placeholder for the future Instagram photo carousel
+### Photos Section
+**Role:** Rodrigo's Instagram, without leaving the site (feature 009)
 
-Section headline like the rest, and below it the "Coming soon" message as described in Carousel Navigation Dot → Current state.
+Section headline like the rest, with no panel, and below it the Instagram Strip. Until the visitor gets close, an empty space of about the strip's height (480px, 530px from 768px) holds its place, so nothing jumps when it loads.
 
 ### Privacy Note
 **Role:** Tells visitors what is measured (feature 008)
@@ -201,11 +214,12 @@ Same header as the landing page, no constellation. Heading "Login" in the sectio
 ### Stats Dashboard
 **Role:** The owner's private figures (`/dashboard`), always in Spanish
 
-Same header as the landing page, no constellation. Four Section Panels stacked 24px apart, each with a 27px heading:
+Same header as the landing page, no constellation. Five Section Panels stacked 24px apart, each with a 27px heading:
 - **Accesos:** four figures (Hoy, Últimos 7 días, Últimos 30 días, Desde siempre) in a 2 × 2 grid on mobile and one row from 768px; number at clamp(36px, 6vw, 48px) weight 400 with tabular figures, label below in 14px uppercase weight 600 graphite.
 - **Ubicaciones, Clics por red, Últimos clics:** plain tables, full width, 12px cell padding, a 1px ink line at 15% between rows, headers in 14px uppercase weight 600 graphite, numbers right-aligned with tabular figures. Each table sits in a region that scrolls sideways (and can be focused with the keyboard) instead of widening the page.
 - Text that is not a figure on the panel uses graphite #3d3d3d: #6b6b6b would fall below AA there.
 - States: "Cargando datos…" while loading; on failure a message and a Primary Action Button "Reintentar"; empty blocks say "Aún no hay datos.".
+- **Galería de Instagram** (feature 009), a fifth panel: "Última actualización" (date and time) and "Token" (days left), label above in 14px uppercase weight 600 graphite, side by side from 768px. With 10 days or fewer the days turn red weight 600 and a red weight 600 line below says "Actualiza la galería para renovar el token"; once expired, "Caducado" and "Genera un token nuevo y actualiza la galería". The warning starts with a decorative ⚠, never color alone. Red on the panel ≈ 4.7:1 (AA). Never updated: "Sin actualizar todavía.".
 
 ### Ambient Particle Field
 **Role:** Decorative scattered triangle glyphs
@@ -241,7 +255,7 @@ Small triangles in the constellation palette (#c4001a red, #111111 ink, #6b6b6b 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
 | 0 | Cream Canvas | `#f2f1ec` | Full-page background and header bar |
-| 1 | Panel | `rgb(210 210 210 / 55%)` | Reading sections (About Me, Stack), over the constellation; the blocks of the Stats Dashboard |
+| 1 | Panel | `rgb(210 210 210 / 55%)` | Reading sections (About Me, Stack), over the constellation; the Post Cards of Photos; the blocks of the Stats Dashboard |
 | 2 | Ink | `#111111` | Highest surface — the filled primary button only |
 
 ## Elevation
@@ -250,7 +264,7 @@ The site uses no shadows or elevation. All hierarchy is achieved through scale, 
 
 ## Imagery
 
-Imagery is entirely procedural and abstract — no photography except the About Me portrait. The signature visual is a dense cloud of thousands of tiny triangular particles in red, deep red, ink and gray forming a 3D bust of Rodrigo. This particle field is animated and acts as both hero art and brand identity. Surrounding ambient particles drift at lower density across the page background. Triangles are 1.5–4px (sized by depth), sharp-edged, in the four palette colors only. About Me portraits appear as large rounded-rectangle crops (24px radius) without frames or overlays. The photos and video used to build the bust are never shown. No product screenshots, no lifestyle photography, no solid or shaded 3D renders — the bust is 3D only as points; the particle system IS the visual brand.
+Imagery is entirely procedural and abstract — no photography except the About Me portrait and Rodrigo's own Instagram posts in Photos (4:5 crops on Post Cards, never in the hero). The signature visual is a dense cloud of thousands of tiny triangular particles in red, deep red, ink and gray forming a 3D bust of Rodrigo. This particle field is animated and acts as both hero art and brand identity. Surrounding ambient particles drift at lower density across the page background. Triangles are 1.5–4px (sized by depth), sharp-edged, in the four palette colors only. About Me portraits appear as large rounded-rectangle crops (24px radius) without frames or overlays. The photos and video used to build the bust are never shown. No product screenshots, no lifestyle photography, no solid or shaded 3D renders — the bust is 3D only as points; the particle system IS the visual brand.
 
 ## Layout
 
@@ -275,7 +289,7 @@ Full-bleed sections on the cream page, max content width ~1280px centered. Hero 
 
 4. **About Me Card**: on a Section Panel, no border. Large portrait photo with 24px border-radius. Above name: role label 'DEVELOPER' at 12px Inter weight 400, #c4001a, uppercase. Below photo: name 'Rodrigo Holme' at 27px Inter weight 400, #111111. Social icons inline as small glyphs in #6b6b6b, ink on hover.
 
-5. **Carousel Indicator**: Two small dots ~8px, filled #c4001a for active position, no background or border around the dot container. Sits centered below carousel content with 30px gap. For now the carousel is not active: it shows the "Coming soon" message instead of images and dots.
+5. **Instagram Strip**: a row of Post Cards (gray rgb(210 210 210) at 55% over #f2f1ec, 24px radius, 12px padding, 240px wide on mobile and 280px from 768px), each with a 4:5 photo (12px radius) and three lines of caption at 18px weight 200 #3d3d3d plus an underlined 14px uppercase 'Ver más'. The row drifts slowly right to left and loops; above it on the right, an outline pill 'PAUSAR' (1px #111111 border); from 768px, 44px ink circles with cream chevrons over both edges. No dots, no scrollbar. With no posts: only 'Coming soon' in 14px uppercase #6b6b6b.
 
 ## Similar Brands
 

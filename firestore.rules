@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Security rules of feature 008 (specs/008-panel-estadisticas/data-model.md).
+// Security rules of features 008 and 009 (specs/00{8,9}-*/data-model.md).
 // This file is the source of truth: paste it whole into Firebase console -> Firestore -> Rules.
 // Anyone can create records with an exact shape; only the owner can read them; nobody deletes.
 service cloud.firestore {
@@ -51,6 +51,18 @@ service cloud.firestore {
       allow create: if hasExactly(['at', 'network'])
         && data().at == request.time
         && data().network in ['linkedin', 'github', 'instagram'];
+    }
+
+    // Feature 009 (specs/009-carrusel-instagram/data-model.md): dates of the last Instagram gallery
+    // update. tools/instagram writes them signed in as the owner; only the dashboard reads them.
+    // The Instagram token is never stored here. Any other document of the collection is denied.
+    match /instagram/{document} {
+      allow read: if isOwner() && document == 'status';
+      allow create, update: if isOwner()
+        && document == 'status'
+        && hasExactly(['updatedAt', 'tokenExpiresAt'])
+        && data().updatedAt == request.time
+        && data().tokenExpiresAt is timestamp;
     }
   }
 }

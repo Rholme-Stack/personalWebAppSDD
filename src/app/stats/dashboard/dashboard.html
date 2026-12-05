@@ -114,6 +114,32 @@
           <p class="empty">Aún no hay datos.</p>
         }
       </section>
+
+      <!-- Feature 009, HU-7: written by tools/instagram; the warnings are text, not only color. -->
+      <section class="panel gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">Galería de Instagram</h2>
+        @if (stats.gallery; as gallery) {
+          <dl>
+            <div>
+              <dt>Última actualización</dt>
+              <dd>{{ formatDateTime(gallery.updatedAt) }}</dd>
+            </div>
+            <div>
+              <dt>Token</dt>
+              <dd [class.highlight]="gallery.token.kind !== 'ok'">
+                {{ tokenLabel(gallery.token) }}
+              </dd>
+            </div>
+          </dl>
+          @if (gallery.token.kind === 'warning') {
+            <p class="warning">Actualiza la galería para renovar el token</p>
+          } @else if (gallery.token.kind === 'expired') {
+            <p class="warning">Genera un token nuevo y actualiza la galería</p>
+          }
+        } @else {
+          <p class="empty">Sin actualizar todavía.</p>
+        }
+      </section>
     </div>
   }
 </main>

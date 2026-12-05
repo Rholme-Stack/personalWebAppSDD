@@ -1,4 +1,9 @@
 <section id="photos" class="section" aria-labelledby="photos-title">
   <h2 id="photos-title" class="section-title">{{ t().photos.title }}</h2>
-  <p class="coming-soon">{{ t().photos.comingSoon }}</p>
+  <!-- Feature 009: neither the strip code nor posts.json nor the photos load before this point. -->
+  @defer (on viewport) {
+    <app-photo-strip />
+  } @placeholder {
+    <div class="strip-placeholder"></div>
+  }
 </section>

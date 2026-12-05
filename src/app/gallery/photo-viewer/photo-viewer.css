@@ -1,0 +1,70 @@
+/* Enlarged photo (009, HU-4). No padding on the dialog: a click on it is a click on the backdrop. */
+.viewer {
+  width: min(calc(100% - 2 * var(--spacing-18)), 720px);
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--spacing-18));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-cards);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+.viewer::backdrop {
+  background: rgb(17 17 17 / 75%);
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 2 * var(--spacing-18));
+}
+
+/* Same look as the primary buttons: black circle, red on hover. 44 px: a comfortable touch target. */
+.close {
+  position: absolute;
+  z-index: 1;
+  top: var(--spacing-12);
+  right: var(--spacing-12);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: var(--color-bg);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-accent);
+}
+
+figure {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+}
+
+img {
+  display: block;
+  width: 100%;
+  max-height: 70dvh;
+  object-fit: contain;
+  background: var(--color-text);
+}
+
+/* The whole caption, as on Instagram; it scrolls if it does not fit. */
+.caption {
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--spacing-18) var(--spacing-24) var(--spacing-24);
+  color: var(--color-text-soft);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

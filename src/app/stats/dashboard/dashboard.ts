@@ -1,6 +1,6 @@
 import { Component, inject, resource, signal } from '@angular/core';
 import { SiteHeader } from '../../landing/site-header/site-header';
-import { countryName, formatDateTime, networkLabel } from '../stats';
+import { countryName, formatDateTime, networkLabel, tokenLabel } from '../stats';
 import { StatsService } from '../stats.service';
 
 /** The owner's private dashboard. Always in Spanish (HU-7); loaded on every visit (HU-4). */
@@ -19,4 +19,5 @@ export class Dashboard {
   protected readonly countryName = countryName;
   protected readonly formatDateTime = formatDateTime;
   protected readonly networkLabel = networkLabel;
+  protected readonly tokenLabel = tokenLabel;
 }

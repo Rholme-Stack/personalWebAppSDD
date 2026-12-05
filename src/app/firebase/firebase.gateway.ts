@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import type { ClickRecord, Location, LocationCount, Network } from '../stats/stats';
+import type { ClickRecord, GalleryStatus, Location, LocationCount, Network } from '../stats/stats';
 
 type Sdk = typeof import('./firebase-sdk');
 
@@ -45,6 +45,10 @@ export class FirebaseGateway {
 
   readLatestClicks(max: number): Promise<ClickRecord[]> {
     return this.load().then((sdk) => sdk.readLatestClicks(max));
+  }
+
+  readGalleryStatus(): Promise<GalleryStatus | null> {
+    return this.load().then((sdk) => sdk.readGalleryStatus());
   }
 
   /** Downloads the SDK once. If the download fails (offline), the next call tries again. */

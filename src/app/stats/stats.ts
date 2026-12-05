@@ -35,9 +35,41 @@ export interface DashboardData {
   readonly locations: readonly LocationCount[];
   readonly clickTotals: readonly { readonly network: Network; readonly count: number }[];
   readonly latestClicks: readonly ClickRecord[];
+  /** Feature 009: null until tools/instagram updates the gallery for the first time. */
+  readonly gallery: { readonly updatedAt: Date; readonly token: TokenState } | null;
 }
 
+/** Feature 009: Firestore instagram/status, written by tools/instagram (data-model.md). */
+export interface GalleryStatus {
+  readonly updatedAt: Date;
+  readonly tokenExpiresAt: Date;
+}
+
+export type TokenState =
+  { readonly kind: 'ok' | 'warning'; readonly days: number } | { readonly kind: 'expired' };
+
+/** From this many days left, the dashboard warns that the token must be renewed (009, HU-7). */
+export const TOKEN_WARNING_DAYS = 10;
+
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Whole days left, rounded down: 9 days and 20 hours are 9 days. */
+export function tokenState(expiresAt: Date, now: Date): TokenState {
+  const left = expiresAt.getTime() - now.getTime();
+  if (left <= 0) {
+    return { kind: 'expired' };
+  }
+  const days = Math.floor(left / DAY_MS);
+  return { kind: days <= TOKEN_WARNING_DAYS ? 'warning' : 'ok', days };
+}
+
+/** "Caducado", "1 día" or "N días" (the dashboard is always in Spanish). */
+export function tokenLabel(state: TokenState): string {
+  if (state.kind === 'expired') {
+    return 'Caducado';
+  }
+  return state.days === 1 ? '1 día' : `${state.days} días`;
+}
 
 /** "Today" starts at local midnight; the week and the month count back from now (HU-4). */
 export function periodStarts(now: Date): { today: Date; week: Date; month: Date } {

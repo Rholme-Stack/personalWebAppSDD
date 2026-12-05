@@ -1,0 +1,108 @@
+@if (posts.isLoading()) {
+  <div class="loading"></div>
+} @else if (list().length === 0) {
+  <p class="coming-soon">{{ t().photos.comingSoon }}</p>
+} @else {
+  @if (moves()) {
+    <div class="controls">
+      <button type="button" class="pause" (click)="togglePause()">
+        {{ userPaused() ? t().photos.resume : t().photos.pause }}
+      </button>
+    </div>
+  }
+
+  <div #strip class="strip">
+    <button
+      type="button"
+      class="arrow previous"
+      [attr.aria-label]="t().photos.previous"
+      (click)="step(-1)"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path
+          d="M15 5l-7 7 7 7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+
+    <div
+      #viewport
+      class="viewport"
+      role="region"
+      tabindex="0"
+      [attr.aria-label]="t().photos.regionLabel"
+    >
+      @for (copy of copies(); track copy) {
+        <ul
+          class="track"
+          [class.main]="copy === 'main'"
+          [class.after]="copy === 'after'"
+          [attr.aria-hidden]="copy === 'main' ? null : 'true'"
+          [attr.inert]="copy === 'main' ? null : ''"
+        >
+          @for (post of list(); track post.id; let index = $index) {
+            <li class="card">
+              <span class="visually-hidden">{{
+                t().photos.postLabel(index + 1, list().length)
+              }}</span>
+              <button
+                type="button"
+                class="photo"
+                [attr.aria-label]="t().photos.enlarge(altOf(post))"
+                (click)="open(post, $event)"
+              >
+                <img
+                  [src]="post.image"
+                  [alt]="altOf(post)"
+                  loading="lazy"
+                  decoding="async"
+                  width="256"
+                  height="320"
+                />
+              </button>
+              @if (post.caption) {
+                <!-- textContent: exactly the Instagram text (pre-line keeps its line breaks), never HTML. -->
+                <p
+                  class="caption"
+                  [id]="captionId(copy, post)"
+                  [attr.data-post]="post.id"
+                  [class.expanded]="expanded().has(post.id)"
+                  [textContent]="post.caption"
+                ></p>
+                @if (clamped().has(post.id)) {
+                  <button
+                    type="button"
+                    class="more"
+                    [attr.aria-expanded]="expanded().has(post.id)"
+                    [attr.aria-controls]="captionId(copy, post)"
+                    (click)="toggleCaption(post.id)"
+                  >
+                    {{ expanded().has(post.id) ? t().photos.seeLess : t().photos.seeMore }}
+                  </button>
+                }
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <button type="button" class="arrow next" [attr.aria-label]="t().photos.next" (click)="step(1)">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path
+          d="M9 5l7 7-7 7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </div>
+}
+
+<app-photo-viewer [post]="viewerPost()" (closed)="closeViewer()" />

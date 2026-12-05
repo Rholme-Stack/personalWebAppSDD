@@ -72,6 +72,50 @@ h2 {
   }
 }
 
+/* Instagram gallery (009): two facts side by side from 768px; warnings in red, always with text.
+   Red on the panel: 4.7:1 (AA). */
+.gallery dl {
+  display: grid;
+  gap: var(--spacing-18);
+  margin: 0;
+}
+
+.gallery dt {
+  margin-bottom: var(--spacing-6);
+  color: var(--color-text-soft);
+  font-size: var(--text-nav-label);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-nav-label);
+  text-transform: uppercase;
+}
+
+.gallery dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery .highlight {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.gallery .warning {
+  margin: var(--spacing-18) 0 0;
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* The sign is decoration: alt text "" keeps it out of the accessible name and of textContent. */
+.gallery .warning::before {
+  content: '⚠ ' / '';
+}
+
+@media (min-width: 768px) {
+  .gallery dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Tables never stretch the page: they scroll inside, also with the keyboard (focusable region). */
 .table-scroll {
   overflow-x: auto;

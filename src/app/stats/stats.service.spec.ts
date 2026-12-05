@@ -51,6 +51,20 @@ describe('StatsService', () => {
     ]);
   });
 
+  // Feature 009, HU-7.
+  it('should give the date of the last gallery update and the state of the token', async () => {
+    const updatedAt = new Date(2026, 11, 1, 18, 0);
+    const tokenExpiresAt = new Date(now.getTime() + 5 * 24 * 60 * 60 * 1000);
+    vi.spyOn(gateway, 'readGalleryStatus').mockResolvedValue({ updatedAt, tokenExpiresAt });
+    const data = await stats.load(now);
+    expect(data.gallery).toEqual({ updatedAt, token: { kind: 'warning', days: 5 } });
+  });
+
+  it('should give no gallery state when it was never updated', async () => {
+    const data = await stats.load(now);
+    expect(data.gallery).toBeNull();
+  });
+
   it('should ask for the latest 50 clicks', async () => {
     const latest = [{ network: 'linkedin' as const, at: new Date(2026, 11, 2, 20, 0) }];
     const read = vi.spyOn(gateway, 'readLatestClicks').mockResolvedValue(latest);

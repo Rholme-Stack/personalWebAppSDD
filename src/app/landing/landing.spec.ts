@@ -92,8 +92,9 @@ describe('Landing', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('app-constellation')).toBeNull();
 
+    // The constellation first; then the Instagram strip of Photos (feature 009), also deferred.
     const blocks = await fixture.getDeferBlocks();
-    expect(blocks.length).toBe(1);
+    expect(blocks.length).toBe(2);
     await blocks[0].render(DeferBlockState.Complete);
 
     expect(compiled.querySelector('app-constellation')).not.toBeNull();
