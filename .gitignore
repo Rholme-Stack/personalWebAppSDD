@@ -58,3 +58,6 @@ Thumbs.db
 # The token is not here: it lives outside the project, in ~/.personal-web-app/instagram.json.
 /public/instagram/
 /tools/instagram/.work/
+
+# Firebase CLI deploy cache
+/.firebase/
