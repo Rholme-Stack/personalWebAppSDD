@@ -50,3 +50,6 @@ Thumbs.db
 
 # SDD specs: kept only on this machine, not in the remote repo.
 /specs/
+
+# Firebase web config: kept only on this machine. Template: firebase-config.example.ts
+/src/app/firebase/firebase-config.ts
