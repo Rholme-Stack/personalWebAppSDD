@@ -47,3 +47,6 @@ __pycache__/
 # System files
 .DS_Store
 Thumbs.db
+
+# SDD specs: kept only on this machine, not in the remote repo.
+/specs/
