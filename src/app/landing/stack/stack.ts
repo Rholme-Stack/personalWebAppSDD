@@ -9,5 +9,5 @@ import { STACK } from '../profile';
 })
 export class Stack {
   protected readonly t = inject(LanguageService).t;
-  protected readonly items = STACK;
+  protected readonly groups = STACK;
 }

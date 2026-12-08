@@ -11,7 +11,7 @@
 :root {
   /* Colors (light palette: cream, ink and one red accent) */
   --color-bg: #f2f1ec;
-  --color-surface: rgb(210 210 210 / 55%);
+  --color-surface: rgb(210 210 210 / 64%);
   --color-text: #111111;
   --color-text-soft: #3d3d3d;
   --color-muted: #6b6b6b;

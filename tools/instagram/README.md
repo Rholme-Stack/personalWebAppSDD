@@ -1,6 +1,6 @@
 # Galería de Instagram (`tools/instagram`)
 
-Actualiza la sección "Fotos" con las 18 últimas publicaciones de Instagram de Rodrigo (feature [009](../../specs/009-carrusel-instagram/spec.md)). Se ejecuta **en local**, cuando él quiere. La web solo publica el resultado: fotos y textos. El porqué está en el [ADR 0007](../../docs/decisions/0007-galeria-instagram-generada-en-local.md).
+Actualiza la sección "Fotos" con las 24 últimas publicaciones de Instagram de Rodrigo (feature [009](../../specs/009-carrusel-instagram/spec.md)). Se ejecuta **en local**, cuando él quiere. La web solo publica el resultado: fotos y textos. El porqué está en el [ADR 0007](../../docs/decisions/0007-galeria-instagram-generada-en-local.md).
 
 > **El token de Instagram nunca entra en el proyecto.** Vive en `~/.personal-web-app/instagram.json` (en Windows, `C:\Users\<usuario>\.personal-web-app\`). No se copia, no se edita a mano y no se comparte. El script nunca lo imprime.
 
@@ -28,7 +28,7 @@ Al terminar, escribe "Listo. Ahora: npm run build y publica la web." Hasta que p
 
 1. **Token:** con `--nuevo-token` lo pide sin mostrarlo; si no, lo lee del archivo local.
 2. **Sesión:** pide la contraseña del panel e inicia sesión en Firebase. Si es incorrecta, se para sin cambiar nada.
-3. **Publicaciones:** pide las 18 últimas a Instagram. Si el token ha caducado (error 190), se para y explica cómo poner uno nuevo.
+3. **Publicaciones:** pide las 24 últimas a Instagram. Si el token ha caducado (error 190), se para y explica cómo poner uno nuevo.
 4. **Imágenes:** descarga una por publicación (la foto, la portada de un vídeo o la primera del álbum) a una carpeta de trabajo (`tools/instagram/.work/`, ignorada por git) y escribe `posts.json`.
 5. **Renovación:** renueva el token, salvo que tenga menos de 24 horas, porque Instagram no lo permite.
 6. **Galería:** sustituye `public/instagram/` (ignorada por git) por la carpeta nueva. Si falla, deja la anterior.

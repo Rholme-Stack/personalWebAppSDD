@@ -5,7 +5,7 @@
  * Messages are in Spanish: the owner reads them in the terminal.
  */
 
-export const MAX_POSTS = 18;
+export const MAX_POSTS = 24;
 export const MAX_CAPTION_LENGTH = 2200;
 export const MAX_ALT_LENGTH = 1000;
 export const MAX_IMAGE_BYTES = 8 * 1024 * 1024;

@@ -23,10 +23,10 @@ function color(hex: string, weight: number): PaletteColor {
 
 /** Constellation colors (PRUEBA de paleta clara); the weights add up to 1. */
 export const PALETTE: readonly PaletteColor[] = [
-  color('#c4001a', 0.4), // Red
+  color('#c4001a', 0.5), // Red
   color('#111111', 0.25), // Ink
-  color('#6b6b6b', 0.2), // Gray
-  color('#8f0013', 0.15), // Dark red
+  color('#6b6b6b', 0.05), // Gray
+  color('#8f0013', 0.2), // Dark red
 ];
 
 /** Small seeded random generator: the same seed always gives the same sequence in 0..1. */

@@ -1,7 +1,13 @@
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-36);
+}
+
 ul {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-36);
+  gap: var(--spacing-24);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -12,11 +18,22 @@ li {
   flex-direction: column;
   align-items: center;
   gap: var(--spacing-12);
-  min-width: 96px;
+  min-width: 72px;
   font-weight: var(--font-weight-regular);
 }
 
 img {
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
+}
+
+/* Narrow screens: tighter, so the first group fits on one line. */
+@media (max-width: 767px) {
+  ul {
+    column-gap: var(--spacing-12);
+  }
+
+  li {
+    min-width: 64px;
+  }
 }

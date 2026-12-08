@@ -77,6 +77,10 @@ describe('parseGallery', () => {
     expect(parseGallery({ posts: [POST, repeated] })).toEqual([POST]);
   });
 
+  it('should show up to 24 posts', () => {
+    expect(MAX_POSTS).toBe(24);
+  });
+
   it(`should keep at most ${MAX_POSTS} posts`, () => {
     const posts = Array.from({ length: 25 }, (_, index) => ({
       ...POST,

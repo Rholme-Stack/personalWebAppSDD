@@ -95,6 +95,14 @@ describe('AboutMe', () => {
     vi.restoreAllMocks();
   });
 
+  it('should show the social icons at 32 px', async () => {
+    const compiled = await render('en');
+    const icons = Array.from(compiled.querySelectorAll('.social img'));
+    expect(icons.map((img) => [img.getAttribute('width'), img.getAttribute('height')])).toEqual(
+      Array(3).fill(['32', '32']),
+    );
+  });
+
   it('should translate the social link labels', async () => {
     const compiled = await render('es');
     const first = compiled.querySelector('.social a');

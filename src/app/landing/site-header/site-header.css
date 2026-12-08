@@ -29,8 +29,8 @@ header {
 
 .logo {
   display: block;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
 }
 
 /* The native select is transparent and covers the language code, so the closed selector

@@ -71,7 +71,7 @@ const en: Translations = {
   role: 'Developer',
   about: {
     title: 'About Me',
-    bio: "I'm a developer working with .NET, Angular and SQL. When I'm not coding, you'll find me doing sport: running and cycling are my thing.",
+    bio: "I'm a developer working with C#, .NET, Angular and SQL Server. When I'm not coding, you'll find me doing sport: running and cycling are my thing.",
     photoAlt: 'Photo of Rodrigo Holme',
     socialLabel: (label) => `Rodrigo Holme on ${label} (opens in a new tab)`,
   },
@@ -109,7 +109,7 @@ const es: Translations = {
   role: 'Desarrollador',
   about: {
     title: 'Sobre mí',
-    bio: 'Soy desarrollador y trabajo con .NET, Angular y SQL. Cuando no estoy programando, me encontrarás haciendo deporte: correr y montar en bici son lo mío.',
+    bio: 'Soy desarrollador y trabajo con C#, .NET, Angular y SQL Server. Cuando no estoy programando, me encontrarás haciendo deporte: correr y montar en bici son lo mío.',
     photoAlt: 'Foto de Rodrigo Holme',
     socialLabel: (label) => `Rodrigo Holme en ${label} (se abre en una pestaña nueva)`,
   },
@@ -147,7 +147,7 @@ const ptBR: Translations = {
   role: 'Desenvolvedor',
   about: {
     title: 'Sobre mim',
-    bio: 'Sou desenvolvedor e trabalho com .NET, Angular e SQL. Quando não estou programando, você vai me encontrar praticando esporte: corrida e ciclismo são a minha praia.',
+    bio: 'Sou desenvolvedor e trabalho com C#, .NET, Angular e SQL Server. Quando não estou programando, você vai me encontrar praticando esporte: corrida e ciclismo são a minha praia.',
     photoAlt: 'Foto de Rodrigo Holme',
     socialLabel: (label) => `Rodrigo Holme no ${label} (abre em uma nova aba)`,
   },

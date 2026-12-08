@@ -5,9 +5,9 @@ import { FRAGMENT_SHADER, VERTEX_SHADER } from './shaders';
 
 export const CAMERA_DISTANCE = 4.2;
 export const FOV_Y = (35 * Math.PI) / 180;
-export const NODE_SIZE_MIN = 1.5;
-export const NODE_SIZE_MAX = 4;
-export const FAR_OPACITY = 0.35;
+export const NODE_SIZE_MIN = 2;
+export const NODE_SIZE_MAX = 5.5;
+export const FAR_OPACITY = 0.55;
 export const DRIFT_AMPLITUDE = 0.01;
 export const DPR_MAX = 2;
 

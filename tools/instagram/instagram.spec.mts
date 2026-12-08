@@ -61,6 +61,10 @@ describe('parseMediaList', () => {
     ]);
   });
 
+  it('asks for up to 24 posts', () => {
+    expect(MAX_POSTS).toBe(24);
+  });
+
   it(`keeps at most ${MAX_POSTS} posts`, () => {
     const data = Array.from({ length: 25 }, (_, index) => ({
       id: String(index + 1),

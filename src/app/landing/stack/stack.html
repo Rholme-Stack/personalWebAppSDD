@@ -1,13 +1,17 @@
 <section id="stack" class="section" aria-labelledby="stack-title">
   <div class="panel">
     <h2 id="stack-title" class="section-title">{{ t().stack.title }}</h2>
-    <ul>
-      @for (item of items; track item.name) {
-        <li>
-          <img [src]="item.logo" alt="" width="48" height="48" />
-          <span>{{ item.name }}</span>
-        </li>
+    <div class="groups">
+      @for (group of groups; track $index) {
+        <ul>
+          @for (item of group; track item.name) {
+            <li>
+              <img [src]="item.logo" alt="" width="36" height="36" />
+              <span>{{ item.name }}</span>
+            </li>
+          }
+        </ul>
       }
-    </ul>
+    </div>
   </div>
 </section>

@@ -92,6 +92,12 @@ describe('SiteHeader', () => {
     expect(home?.textContent?.trim()).toBe('');
   });
 
+  it('should show the logo at 34 px', () => {
+    const logo = compiled.querySelector('a[href="/"] img');
+    expect(logo?.getAttribute('width')).toBe('34');
+    expect(logo?.getAttribute('height')).toBe('34');
+  });
+
   it('should scroll to the top of the page when the logo is clicked', () => {
     compiled.querySelector<HTMLElement>('a[href="/"]')!.click();
     expect(scroller.scrollToPosition).toHaveBeenCalledWith([0, 0]);

@@ -17,6 +17,7 @@ import { createInterface, type Interface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 import { FIREBASE_CONFIG } from '../../src/app/firebase/firebase-config.ts';
 import {
+  MAX_POSTS,
   UpdateError,
   buildPostsFile,
   checkImageSize,
@@ -193,12 +194,20 @@ async function signIn(email: string, password: string): Promise<string> {
 }
 
 async function fetchMedia(token: string): Promise<InstagramMedia[]> {
-  let result = await graphGet('/me/media', { fields: mediaFields(true), limit: '18' }, token);
+  let result = await graphGet(
+    '/me/media',
+    { fields: mediaFields(true), limit: String(MAX_POSTS) },
+    token,
+  );
   if (!result.ok && isUnknownFieldError(result.body, 'alt_text')) {
     warn(
       'Instagram no da descripciones de las fotos para esta cuenta: la web usará la de por defecto.',
     );
-    result = await graphGet('/me/media', { fields: mediaFields(false), limit: '18' }, token);
+    result = await graphGet(
+      '/me/media',
+      { fields: mediaFields(false), limit: String(MAX_POSTS) },
+      token,
+    );
   }
   if (!result.ok) {
     throw classifyInstagramError(result.status, result.body);

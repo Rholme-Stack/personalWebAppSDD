@@ -18,12 +18,47 @@ describe('Stack', () => {
     const panel = compiled.querySelector('section#stack > .panel');
     expect(panel).not.toBeNull();
     expect(panel!.querySelector('#stack-title')).not.toBeNull();
-    expect(panel!.querySelectorAll('li').length).toBe(3);
+    expect(panel!.querySelectorAll('li').length).toBe(16);
   });
 
-  it('should list .NET, Angular and SQL', () => {
+  it('should list the technologies in groups: back end, front end and tools', () => {
     const names = Array.from(compiled.querySelectorAll('li')).map((li) => li.textContent?.trim());
-    expect(names).toEqual(['.NET', 'Angular', 'SQL']);
+    expect(names).toEqual([
+      'C#',
+      '.NET',
+      'SQL Server',
+      'Angular',
+      'TypeScript',
+      'JavaScript',
+      'HTML',
+      'CSS',
+      'PrimeNG',
+      'Bootstrap',
+      'Azure',
+      'Azure DevOps',
+      'Docker',
+      'Firebase',
+      'Git',
+      'GitHub',
+    ]);
+  });
+
+  it('should split the list into three rows by group', () => {
+    const rows = Array.from(compiled.querySelectorAll('ul')).map((ul) =>
+      Array.from(ul.querySelectorAll('li')).map((li) => li.textContent?.trim()),
+    );
+    expect(rows.map((row) => [row[0], row.at(-1)])).toEqual([
+      ['C#', 'SQL Server'],
+      ['Angular', 'Bootstrap'],
+      ['Azure', 'GitHub'],
+    ]);
+  });
+
+  it('should show the logos at 36 px', () => {
+    for (const img of Array.from(compiled.querySelectorAll('img'))) {
+      expect(img.getAttribute('width')).toBe('36');
+      expect(img.getAttribute('height')).toBe('36');
+    }
   });
 
   it('should show a decorative logo for each technology', () => {

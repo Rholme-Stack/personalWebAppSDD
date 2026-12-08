@@ -1,6 +1,6 @@
 /** Data and rules of the Instagram gallery (feature 009). See specs/009-carrusel-instagram/data-model.md. */
 
-export const MAX_POSTS = 18;
+export const MAX_POSTS = 24;
 export const MAX_CAPTION_LENGTH = 2200;
 export const MAX_ALT_LENGTH = 1000;
 /** After the visitor touches, scrolls or closes something, the strip waits this long (HU-3, HU-4). */
