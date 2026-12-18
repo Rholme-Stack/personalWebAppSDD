@@ -58,24 +58,16 @@
       <li>
         <a routerLink="/" fragment="photos" (click)="closeMenu()">{{ t().nav.photos }}</a>
       </li>
-      <!-- Not translated: "Login" and "Dashboard" are the same in the three languages, and only
-           the owner, whose dashboard is in Spanish, sees "Cerrar sesión" (HU-3, HU-7). -->
-      @switch (authStatus()) {
-        @case ('signedOut') {
-          <li>
-            <a class="session" routerLink="/login" (click)="closeMenu()">Login</a>
-          </li>
-        }
-        @case ('signedIn') {
-          <li>
-            <a class="session" routerLink="/dashboard" (click)="closeMenu()">Dashboard</a>
-          </li>
-          <li>
-            <button type="button" class="session" lang="es" (click)="signOut()">
-              Cerrar sesión
-            </button>
-          </li>
-        }
+      <!-- Only the owner, once signed in, sees these two options. Visitors see no sign of the
+           login (feature 011, HU-1). Not translated: "Dashboard" is the same in the three
+           languages, and the owner's dashboard is in Spanish. -->
+      @if (authStatus() === 'signedIn') {
+        <li>
+          <a class="session" routerLink="/dashboard" (click)="closeMenu()">Dashboard</a>
+        </li>
+        <li>
+          <button type="button" class="session" lang="es" (click)="signOut()">Cerrar sesión</button>
+        </li>
       }
     </ul>
   </nav>

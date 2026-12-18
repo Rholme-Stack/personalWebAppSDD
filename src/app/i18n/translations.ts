@@ -43,8 +43,6 @@ export interface Translations {
     postLabel: (position: number, total: number) => string;
     seeMore: string;
     seeLess: string;
-    pause: string;
-    resume: string;
     previous: string;
     next: string;
     /** Accessible name of the button over each photo: the action, then the description. */
@@ -83,8 +81,6 @@ const en: Translations = {
     postLabel: (position, total) => `Post ${position} of ${total}`,
     seeMore: 'See more',
     seeLess: 'See less',
-    pause: 'Pause',
-    resume: 'Resume',
     previous: 'Previous photo',
     next: 'Next photo',
     enlarge: (description) => `Enlarge photo: ${description}`,
@@ -121,8 +117,6 @@ const es: Translations = {
     postLabel: (position, total) => `Publicación ${position} de ${total}`,
     seeMore: 'Ver más',
     seeLess: 'Ver menos',
-    pause: 'Pausar',
-    resume: 'Reanudar',
     previous: 'Foto anterior',
     next: 'Foto siguiente',
     enlarge: (description) => `Ampliar foto: ${description}`,
@@ -159,8 +153,6 @@ const ptBR: Translations = {
     postLabel: (position, total) => `Publicação ${position} de ${total}`,
     seeMore: 'Ver mais',
     seeLess: 'Ver menos',
-    pause: 'Pausar',
-    resume: 'Retomar',
     previous: 'Foto anterior',
     next: 'Próxima foto',
     enlarge: (description) => `Ampliar foto: ${description}`,

@@ -15,7 +15,10 @@ import {
   DAMP_RETURN_TAU,
   autoYaw,
   damp,
+  explodedTurnSpeed,
   motionMode,
+  mouseInfluence,
+  nextAutoPhase,
   pointerToYaw,
   scrollProgress,
 } from './motion';
@@ -47,6 +50,9 @@ export class Constellation {
   private layout: BustLayout | null = null;
   private radius = 1;
   private yaw = 0;
+  /** Where the mouse has turned the bust (smoothed), and how much it has turned by itself. */
+  private mouseYaw = 0;
+  private autoPhase = 0;
   private pointerYaw: number | null = null;
   private startTime = 0;
   private lastTime = 0;
@@ -101,20 +107,29 @@ export class Constellation {
     const time = (now - this.startTime) / 1000;
     this.lastTime = now;
 
+    const progress = scrollProgress(
+      window.scrollY,
+      document.documentElement.scrollHeight,
+      window.innerHeight,
+    );
     const mode = this.mode();
     if (mode === 'still') {
-      this.yaw = 0;
+      this.yaw = this.mouseYaw = this.autoPhase = 0;
     } else if (mode === 'auto') {
       this.yaw = autoYaw(time);
     } else {
+      // The mouse turns the bust at the top of the page; its effect fades out while scrolling
+      // down to "About Me", where the bust turns by itself, slowly (feature 011, HU-3).
       const tau = this.pointerYaw === null ? DAMP_RETURN_TAU : DAMP_FOLLOW_TAU;
-      this.yaw = damp(this.yaw, this.pointerYaw ?? 0, dt, tau);
+      this.mouseYaw = damp(this.mouseYaw, this.pointerYaw ?? 0, dt, tau);
+      const influence = mouseInfluence(window.scrollY, aboutTop());
+      this.autoPhase = nextAutoPhase(this.autoPhase, influence, dt, explodedTurnSpeed(progress));
+      this.yaw = influence * this.mouseYaw + this.autoPhase;
     }
 
-    const root = document.documentElement;
     this.renderer.draw({
       yaw: this.yaw,
-      progress: scrollProgress(window.scrollY, root.scrollHeight, window.innerHeight),
+      progress,
       time,
       layout: this.layout,
       mode,
@@ -131,7 +146,8 @@ export class Constellation {
     }
     if (!this.hasMouse()) {
       // A touch screen with a mouse: switch to following it, from the current angle.
-      this.yaw = Math.atan2(Math.sin(this.yaw), Math.cos(this.yaw));
+      this.mouseYaw = Math.atan2(Math.sin(this.yaw), Math.cos(this.yaw));
+      this.autoPhase = 0;
       this.hasMouse.set(true);
     }
     this.pointerYaw = pointerToYaw(event.clientX, window.innerWidth);
@@ -162,6 +178,12 @@ export class Constellation {
     this.renderer = null;
     this.ready.set(false);
   }
+}
+
+/** Distance from the top of the page to "About Me"; Infinity when the page has no such section. */
+function aboutTop(): number {
+  const about = document.getElementById('about');
+  return about ? about.getBoundingClientRect().top + window.scrollY : Infinity;
 }
 
 function matches(query: string): boolean {

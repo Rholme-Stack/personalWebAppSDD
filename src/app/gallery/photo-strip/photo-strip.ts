@@ -51,7 +51,6 @@ export class PhotoStrip {
     this.moves() ? ['before', 'main', 'after'] : ['main'],
   );
 
-  protected readonly userPaused = signal(false);
   /** Ids of the captions opened with "See more". */
   protected readonly expanded = signal<ReadonlySet<string>>(new Set());
   /** Ids of the captions longer than three lines, which get the button. */
@@ -109,11 +108,6 @@ export class PhotoStrip {
 
   protected captionId(copy: Copy, post: GalleryPost): string {
     return `caption-${copy}-${post.id}`;
-  }
-
-  protected togglePause(): void {
-    this.userPaused.update((paused) => !paused);
-    this.resumeAt = 0;
   }
 
   protected toggleCaption(id: string): void {
@@ -234,7 +228,7 @@ export class PhotoStrip {
       this.userScrolling = true;
       this.waitBeforeMoving();
     });
-    // The inertia of a swipe ends here: the 3 seconds count from now, and the loop can jump again.
+    // The inertia of a swipe ends here: the wait counts from now, and the loop can jump again.
     on(viewport, 'scrollend', () => {
       if (this.userScrolling && !this.touching) {
         this.userScrolling = false;
@@ -283,7 +277,6 @@ export class PhotoStrip {
       last = time;
       const allowed = autoplayAllowed({
         reducedMotion: this.reducedMotion(),
-        userPaused: this.userPaused(),
         hovering: this.hovering,
         keyboardFocus: this.keyboardFocus,
         expandedCaptions: this.expanded().size,

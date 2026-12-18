@@ -3,8 +3,8 @@
 export const MAX_POSTS = 24;
 export const MAX_CAPTION_LENGTH = 2200;
 export const MAX_ALT_LENGTH = 1000;
-/** After the visitor touches, scrolls or closes something, the strip waits this long (HU-3, HU-4). */
-export const RESUME_DELAY_MS = 3000;
+/** After the visitor touches, scrolls or closes something, the strip waits this long (009 HU-3, HU-4; 011 HU-4). */
+export const RESUME_DELAY_MS = 1000;
 
 /** One post of public/instagram/posts.json, written by tools/instagram. */
 export interface GalleryPost {
@@ -18,7 +18,6 @@ export interface GalleryPost {
 /** Everything that can stop the strip; it moves only when none of it applies (HU-2 to HU-5). */
 export interface AutoplayState {
   readonly reducedMotion: boolean;
-  readonly userPaused: boolean;
   readonly hovering: boolean;
   readonly keyboardFocus: boolean;
   readonly expandedCaptions: number;
@@ -81,7 +80,6 @@ function toPost(raw: unknown): GalleryPost | null {
 export function autoplayAllowed(state: AutoplayState): boolean {
   return (
     !state.reducedMotion &&
-    !state.userPaused &&
     !state.hovering &&
     !state.keyboardFocus &&
     state.expandedCaptions === 0 &&

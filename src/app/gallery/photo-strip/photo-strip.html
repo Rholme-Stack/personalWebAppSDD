@@ -3,14 +3,6 @@
 } @else if (list().length === 0) {
   <p class="coming-soon">{{ t().photos.comingSoon }}</p>
 } @else {
-  @if (moves()) {
-    <div class="controls">
-      <button type="button" class="pause" (click)="togglePause()">
-        {{ userPaused() ? t().photos.resume : t().photos.pause }}
-      </button>
-    </div>
-  }
-
   <div #strip class="strip">
     <button
       type="button"

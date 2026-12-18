@@ -101,7 +101,6 @@ describe('parseGallery', () => {
 describe('autoplayAllowed', () => {
   const MOVING: AutoplayState = {
     reducedMotion: false,
-    userPaused: false,
     hovering: false,
     keyboardFocus: false,
     expandedCaptions: 0,
@@ -118,7 +117,6 @@ describe('autoplayAllowed', () => {
 
   it.each<[string, Partial<AutoplayState>]>([
     ['the visitor prefers reduced motion', { reducedMotion: true }],
-    ['it was paused with the button', { userPaused: true }],
     ['the mouse is over it', { hovering: true }],
     ['it has the keyboard focus', { keyboardFocus: true }],
     ['a caption is expanded', { expandedCaptions: 1 }],
@@ -127,6 +125,10 @@ describe('autoplayAllowed', () => {
     ['it is off screen or the tab is hidden', { visible: false }],
   ])('should stop when %s', (_, change) => {
     expect(autoplayAllowed({ ...MOVING, ...change })).toBe(false);
+  });
+
+  it('should wait one second after the last interaction (feature 011, HU-4)', () => {
+    expect(RESUME_DELAY_MS).toBe(1000);
   });
 
   it(`should wait ${RESUME_DELAY_MS} ms after the last interaction`, () => {

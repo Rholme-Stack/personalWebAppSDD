@@ -39,7 +39,8 @@ describe('App', () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/');
     expect(harness.fixture.nativeElement.querySelector('app-landing')).not.toBeNull();
-    expect(TestBed.inject(Title).getTitle()).toBe('Rodrigo Holme');
+    // The title Google shows (feature 011, HU-2): full name and role, in Spanish, as in index.html.
+    expect(TestBed.inject(Title).getTitle()).toBe('Rodrigo Holme Lopes · Desarrollador full stack');
   });
 
   it('should redirect any other URL to the landing page', async () => {

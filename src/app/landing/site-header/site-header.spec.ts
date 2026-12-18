@@ -301,9 +301,11 @@ describe('SiteHeader session options', () => {
     expect(sessionOptions()).toEqual([]);
   });
 
-  it('should offer "Login" without a session', async () => {
+  it('should offer nothing about the session without a session, not even "Login" (HU-1)', async () => {
     await render();
-    expect(sessionOptions()).toEqual([['a', 'Login', '/login']]);
+    expect(sessionOptions()).toEqual([]);
+    expect(compiled.querySelector('.menu')?.textContent).not.toContain('Login');
+    expect(compiled.querySelector('a[href="/login"]')).toBeNull();
   });
 
   it('should offer "Dashboard" and "Cerrar sesión", and no "Login", with a session', async () => {
@@ -329,14 +331,14 @@ describe('SiteHeader session options', () => {
     expect(sessionOptions().map((option) => option[1])).toEqual(['Dashboard', 'Cerrar sesión']);
   });
 
-  it('should close the menu when "Login" is chosen', async () => {
-    await render();
+  it('should close the menu when "Dashboard" is chosen', async () => {
+    await render((fake) => (fake.signedIn = true));
     compiled.querySelector<HTMLElement>('.menu a.session')!.click();
     await fixture.whenStable();
     expect(fixture.componentInstance.menuOpen()).toBe(false);
   });
 
-  it('should sign out, close the menu, go home and offer "Login" again', async () => {
+  it('should sign out, close the menu, go home and offer nothing about the session', async () => {
     await render((fake) => (fake.signedIn = true));
     const signOut = vi.spyOn(gateway, 'signOut');
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
@@ -351,6 +353,6 @@ describe('SiteHeader session options', () => {
 
     compiled.querySelector<HTMLButtonElement>('button.menu-button')!.click();
     await fixture.whenStable();
-    expect(sessionOptions()).toEqual([['a', 'Login', '/login']]);
+    expect(sessionOptions()).toEqual([]);
   });
 });

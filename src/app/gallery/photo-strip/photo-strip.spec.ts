@@ -164,15 +164,25 @@ describe('PhotoStrip', () => {
     );
   });
 
-  it('should pause with "Pausar" and go on with "Reanudar"', async () => {
-    await render({ wide: true });
-    button('Pausar')!.click();
-    await settle();
-    expect(button('Pausar')).toBeUndefined();
-    button('Reanudar')!.click();
-    await settle();
-    expect(button('Pausar')).toBeDefined();
-  });
+  it.each<[Lang, string, string]>([
+    ['en', 'Pause', 'Resume'],
+    ['es', 'Pausar', 'Reanudar'],
+    ['pt-BR', 'Pausar', 'Retomar'],
+  ])(
+    'should have no pause button, in %s either (feature 011, HU-4)',
+    async (lang, pause, resume) => {
+      await render({ lang, wide: true });
+      expect(compiled.querySelectorAll('.track').length).toBe(3);
+      expect(button(pause)).toBeUndefined();
+      expect(button(resume)).toBeUndefined();
+      expect(compiled.querySelector('.controls, .pause')).toBeNull();
+      // Only the arrows, the photos and "Ver más" are buttons.
+      const names = Array.from(compiled.querySelectorAll('button')).map(
+        (candidate) => candidate.getAttribute('aria-label') ?? candidate.textContent?.trim(),
+      );
+      expect(names.join(' ').toLowerCase()).not.toMatch(/paus|pause|reanud|resume|retomar/);
+    },
+  );
 
   it('should repeat the posts before and after for the loop, hidden from screen readers', async () => {
     await render({ wide: true });
@@ -188,13 +198,11 @@ describe('PhotoStrip', () => {
   it('should not loop or move when the posts fit in the strip', async () => {
     await render();
     expect(compiled.querySelectorAll('.track').length).toBe(1);
-    expect(button('Pausar')).toBeUndefined();
   });
 
-  it('should not move nor offer the pause button with "reduce motion"', async () => {
+  it('should not move with "reduce motion"', async () => {
     await render({ wide: true, reducedMotion: true });
     expect(compiled.querySelectorAll('.track').length).toBe(1);
-    expect(button('Pausar')).toBeUndefined();
   });
 
   it('should follow the "reduce motion" preference while the page is open', async () => {
@@ -202,12 +210,10 @@ describe('PhotoStrip', () => {
     motion.change(true);
     await settle();
     expect(compiled.querySelectorAll('.track').length).toBe(1);
-    expect(button('Pausar')).toBeUndefined();
 
     motion.change(false);
     await settle();
     expect(compiled.querySelectorAll('.track').length).toBe(3);
-    expect(button('Pausar')).toBeDefined();
   });
 
   it('should enlarge a photo and give the focus back to it when closed', async () => {
@@ -225,17 +231,16 @@ describe('PhotoStrip', () => {
     expect(document.activeElement).toBe(photo);
   });
 
-  it.each<[Lang, string, string, string]>([
-    ['en', 'Post 1 of 3', 'See more', 'Pause'],
-    ['es', 'Publicación 1 de 3', 'Ver más', 'Pausar'],
-    ['pt-BR', 'Publicação 1 de 3', 'Ver mais', 'Pausar'],
+  it.each<[Lang, string, string]>([
+    ['en', 'Post 1 of 3', 'See more'],
+    ['es', 'Publicación 1 de 3', 'Ver más'],
+    ['pt-BR', 'Publicação 1 de 3', 'Ver mais'],
   ])(
     'should be in %s, but keep the captions as they are on Instagram',
-    async (lang, label, more, pause) => {
+    async (lang, label, more) => {
       await render({ lang, wide: true });
       expect(cards()[0].querySelector('.visually-hidden')?.textContent?.trim()).toBe(label);
       expect(cards()[1].querySelector('.more')?.textContent?.trim()).toBe(more);
-      expect(button(pause)).toBeDefined();
       expect(cards()[0].querySelector('.caption')?.textContent).toBe('Atardecer 🌅\n#viajes');
     },
   );

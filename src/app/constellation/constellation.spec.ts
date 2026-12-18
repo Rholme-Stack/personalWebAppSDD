@@ -1,3 +1,4 @@
+import { DESKTOP_TURN_SECONDS, MIN_EXPLODED_TURN_SPEED } from './motion';
 import { TestBed } from '@angular/core/testing';
 import { BustService } from './bust.service';
 import { Constellation } from './constellation';
@@ -110,5 +111,76 @@ describe('Constellation', () => {
     }
     expect(cancelAnimationFrame).toHaveBeenCalled();
     expect(renderer.dispose).toHaveBeenCalled();
+  });
+
+  describe('with a mouse (HU-3)', () => {
+    const ABOUT_TOP = 800;
+    const FRAME_SECONDS = 0.1;
+    const FRAMES = 51;
+    const AUTO_RATE = (2 * Math.PI) / DESKTOP_TURN_SECONDS;
+
+    /** Draws FRAMES frames, 0.1 s apart, and returns the angle of each one. */
+    async function turns(options: { scrollY: number; pointerX: number }) {
+      const renderer = fakeRenderer();
+      vi.spyOn(ConstellationRenderer, 'create').mockReturnValue(
+        renderer as unknown as ConstellationRenderer,
+      );
+      vi.spyOn(TestBed.inject(BustService), 'load').mockResolvedValue(new Float32Array(3000));
+      vi.stubGlobal('matchMedia', (query: string) => ({
+        matches: query.includes('hover: hover'),
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }));
+      vi.spyOn(window, 'scrollY', 'get').mockReturnValue(options.scrollY);
+      const about = document.createElement('section');
+      about.id = 'about';
+      vi.spyOn(about, 'getBoundingClientRect').mockReturnValue({
+        top: ABOUT_TOP - options.scrollY,
+      } as DOMRect);
+      document.body.append(about);
+
+      try {
+        await render();
+        const pointer = new MouseEvent('pointermove', { clientX: options.pointerX });
+        Object.defineProperty(pointer, 'pointerType', { value: 'mouse' });
+        window.dispatchEvent(pointer);
+
+        for (let i = 0; i < FRAMES; i++) {
+          frames.splice(0).forEach((callback) => callback(1 + i * FRAME_SECONDS * 1000));
+        }
+        return renderer.draw.mock.calls.map(([frame]) => frame.yaw as number);
+      } finally {
+        about.remove();
+      }
+    }
+
+    it('should follow the mouse at the top of the page', async () => {
+      const yaws = await turns({ scrollY: 0, pointerX: window.innerWidth });
+      expect(yaws.at(-1)).toBeGreaterThan(Math.PI / 2 - 0.1);
+      expect(yaws.at(-1)).toBeLessThan(Math.PI / 2 + 0.1);
+    });
+
+    it('should ignore the mouse in "About Me" and turn by itself, slowly, to the right', async () => {
+      const left = await turns({ scrollY: ABOUT_TOP, pointerX: 0 });
+      const expected = AUTO_RATE * FRAME_SECONDS * (FRAMES - 1);
+      expect(left.at(-1)).toBeCloseTo(expected, 3);
+      expect(left.every((yaw, i) => i === 0 || yaw > left[i - 1])).toBe(true);
+    });
+
+    it('should turn at the minimum speed at the very bottom of the page', async () => {
+      vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(
+        window.innerHeight + 3000,
+      );
+      const yaws = await turns({ scrollY: 3000, pointerX: window.innerWidth });
+      const expected = AUTO_RATE * MIN_EXPLODED_TURN_SPEED * FRAME_SECONDS * (FRAMES - 1);
+      expect(yaws.at(-1)).toBeCloseTo(expected, 3);
+    });
+
+    it('should turn the same in "About Me" wherever the mouse is', async () => {
+      const left = await turns({ scrollY: ABOUT_TOP, pointerX: 0 });
+      TestBed.resetTestingModule();
+      const right = await turns({ scrollY: ABOUT_TOP, pointerX: window.innerWidth });
+      expect(right.at(-1)).toBeCloseTo(left.at(-1)!, 5);
+    });
   });
 });
