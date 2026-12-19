@@ -22,11 +22,14 @@ h1 {
   text-transform: uppercase;
 }
 
-/* Discreet, at the very end; gray on cream is still above AA (HU-8). */
+/* Discreet, at the very end, on its own panel (012). */
 .privacy-note {
-  margin-block: 0;
   padding-block: var(--spacing-24) var(--spacing-36);
-  color: var(--color-muted);
+}
+
+.privacy-note .panel {
+  margin: 0;
+  padding-block: var(--spacing-18);
+  color: var(--color-text-soft);
   font-size: var(--text-nav-label);
-  font-weight: var(--font-weight-regular);
 }

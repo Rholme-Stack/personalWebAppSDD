@@ -11,7 +11,7 @@
 :root {
   /* Colors (light palette: cream, ink and one red accent) */
   --color-bg: #f2f1ec;
-  --color-surface: rgb(210 210 210 / 64%);
+  --color-surface: rgb(255 255 255 / 88%);
   --color-text: #111111;
   --color-text-soft: #3d3d3d;
   --color-muted: #6b6b6b;
@@ -149,8 +149,11 @@ a {
    No blur: it would repaint the animated canvas behind it on every frame. */
 .panel {
   padding: var(--spacing-24);
+  border: 1px solid rgb(17 17 17 / 10%);
   border-radius: var(--radius-cards);
   background: var(--color-surface);
+  box-shadow: 0 10px 30px rgb(17 17 17 / 7%);
+  font-weight: var(--font-weight-regular);
 }
 
 @media (min-width: 768px) {

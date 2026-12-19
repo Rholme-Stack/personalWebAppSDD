@@ -5,17 +5,17 @@
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-The site sits on warm cream paper with near-black ink and a single red accent, like a printed poster: flat, high-contrast and quiet, with red reserved for what should catch the eye. Typography is monolithic and weightless — Inter at weight 400 dominates every heading at outsized scales (78–113px) with aggressive negative tracking, so headlines feel sculptural rather than informational. The visual centerpiece is a constellation of tiny red, ink and gray triangular particles forming a 3D bust of Rodrigo that turns with the mouse and bursts apart as the visitor scrolls, which acts as the site's signature gesture: the person behind the site visualized as distributed points rather than a photo. Layout follows a spacious two-column rhythm — oversized left-aligned headlines paired with generous body copy. Reading sections (About Me, Stack) sit on a light translucent panel so the particles never cross the text; everything else floats on the cream page. Components are intentionally reduced to their most essential form: one black pill button, ghost text links, and large-format text blocks.
+The site sits on warm cream paper with near-black ink and a single red accent, like a printed poster: flat, high-contrast and quiet, with red reserved for what should catch the eye. Typography is monolithic and weightless — Inter at weight 400 dominates every heading at outsized scales (78–113px) with aggressive negative tracking, so headlines feel sculptural rather than informational. The visual centerpiece is a constellation of tiny red, ink and gray triangular particles forming a 3D bust of Rodrigo that turns with the mouse and bursts apart as the visitor scrolls, which acts as the site's signature gesture: the person behind the site visualized as distributed points rather than a photo. Layout follows a spacious two-column rhythm — oversized left-aligned headlines paired with generous body copy. Reading sections (About Me, Stack) sit on a light, slightly translucent panel so the particles never cross the text; everything else floats on the cream page. Components are intentionally reduced to their most essential form: one black pill button, ghost text links, and large-format text blocks.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
 | Cream | `#f2f1ec` | `--color-bg` | Page canvas, header bar, negative space — warm off-white paper, never pure white, so the page feels printed rather than lit |
-| Panel | `rgb(210 210 210 / 55%)` | `--color-surface` | Reading panels (About Me, Stack) — light neutral gray over cream (≈ `#e0e0de`), translucent so the particles behind still show, softened |
+| Panel | `rgb(255 255 255 / 88%)` | `--color-surface` | Reading panels (About Me, Stack, Photos, privacy note) — almost white over cream, slightly translucent so the particles behind are only hinted |
 | Ink | `#111111` | `--color-text` | Headlines, body text, icon fills, primary button fill — the typographic color, carrying maximum hierarchy on cream |
 | Graphite | `#3d3d3d` | `--color-text-soft` | Body copy that should read softer than headlines (About Me bio) |
-| Ash Gray | `#6b6b6b` | `--color-muted` | Muted nav text, language selector, secondary labels, social icons — the lightest gray that still passes AA on cream |
+| Ash Gray | `#6b6b6b` | `--color-muted` | Muted nav text, language selector, secondary labels — the lightest gray that still passes AA on cream |
 | Signal Red | `#c4001a` | `--color-accent` | The single accent: hero role and cursor, role label, menu hover/focus, focus outline, primary button hover — red marks what should catch the eye |
 | Deep Red | `#8f0013` | — | Not a UI token: darker end of the logo gradient and one of the particle colors |
 | Overlay | `rgb(242 241 236 / 85%)` | `--color-overlay` | Full-screen menu only: translucent cream over the page, never blurred |
@@ -117,12 +117,12 @@ The **RH monogram** (`public/logo-rh.svg`) at 28px, with no wordmark next to it.
 ### About Me Card
 **Role:** Portrait + name + role display
 
-Sits inside a Section Panel together with the section title. Large rounded-rectangle portrait photo (~24px corner radius) with role label in 12px uppercase #c4001a and name in large ink display type below, then the bio in Graphite. Social icons (LinkedIn, GitHub, Instagram) appear as small inline glyphs in #6b6b6b, turning ink on hover.
+Sits inside a Section Panel together with the section title. Large rounded-rectangle portrait photo (~24px corner radius) with role label in 12px uppercase #c4001a and name in large ink display type below, then the bio in Graphite. The bio has three paragraphs. Under it, the title "Encuéntrame en" (14px weight 600) and one Social Button for LinkedIn, GitHub and Instagram: white pill with a 1px ink border, 20px ink icon and the name in 14px weight 600, at least 44px tall, wrapping on narrow screens; filled ink with white content on hover.
 
 ### Section Panel
 **Role:** Keeps reading sections clear of the constellation
 
-A light gray translucent card (`--color-surface`, neutral gray `rgb(210 210 210)` at 55% over cream) holding a whole section, title included: About Me and Stack. 24px radius (the same as the portrait), 24px padding on mobile and 36px from 768px, no border, no shadow and no blur — the particles behind keep about half their strength, so the constellation still shows through without crossing the text, while around the panel it keeps its full strength. It stays inside the page gutters at every width. The hero and Photos have no panel; in Photos, each Post Card is a small one.
+An almost white card (`--color-surface`, white at 88% over cream) holding a whole section, title included: About Me, Stack and Photos; the privacy note has its own. 24px radius (the same as the portrait), 24px padding on mobile and 36px from 768px, a 1px ink border at 10%, a soft shadow (`0 10px 30px` ink at 7%), no blur, and text at weight 400. The particles behind are only hinted, so reading is easy, while around the panel the constellation keeps its full strength. It stays inside the page gutters at every width. The hero has no panel.
 
 ### Instagram Strip
 **Role:** Rodrigo's latest 18 Instagram posts, passing by themselves from right to left (feature 009)
@@ -137,7 +137,7 @@ A single row of Post Cards that scrolls sideways inside the page gutters, never 
 ### Post Card
 **Role:** One Instagram post inside the Instagram Strip
 
-A Section Panel in miniature: `--color-surface`, 24px radius, 12px padding, 240px wide on mobile (the next card peeks in at 360px) and 280px from 768px, 18px/24px apart. On top, the photo cropped to 4:5 with a 12px radius; it is a button that enlarges it (zoom-in cursor). Below, the caption as on Instagram (line breaks, emojis and hashtags as plain text) in 18px weight 200 graphite (8.2:1 on the card), cut to three lines with an ellipsis. Longer captions get a "Ver más"/"Ver menos" text button: 14px uppercase weight 600 ink, underlined, red on hover. No comments, likes or dates.
+No frame of its own: the section already has the panel. 240px wide on mobile and 280px from 768px, 18px/24px apart. On top, the photo cropped to 4:5 with a 12px radius; it is a button that enlarges it (zoom-in cursor). Below, the caption as on Instagram (line breaks, emojis and hashtags as plain text) in weight 400 graphite, cut to three lines with an ellipsis. Longer captions get a "Ver más"/"Ver menos" text button: 14px uppercase weight 600 ink, underlined, red on hover. No comments, likes or dates.
 
 ### Photo Viewer
 **Role:** An enlarged post, over the page
@@ -199,7 +199,7 @@ Horizontal row (wraps on mobile) of items, each one a 48px monochrome ink logo a
 ### Photos Section
 **Role:** Rodrigo's Instagram, without leaving the site (feature 009)
 
-Section headline like the rest, with no panel, and below it the Instagram Strip. Until the visitor gets close, an empty space of about the strip's height (480px, 530px from 768px) holds its place, so nothing jumps when it loads.
+Section headline like the rest and below it the Instagram Strip, both on a Section Panel. Until the visitor gets close, an empty space of about the strip's height (480px, 530px from 768px) holds its place, so nothing jumps when it loads.
 
 ### Privacy Note
 **Role:** Tells visitors what is measured (feature 008)
@@ -255,7 +255,7 @@ Small triangles in the constellation palette (#c4001a red, #111111 ink, #6b6b6b 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
 | 0 | Cream Canvas | `#f2f1ec` | Full-page background and header bar |
-| 1 | Panel | `rgb(210 210 210 / 55%)` | Reading sections (About Me, Stack), over the constellation; the Post Cards of Photos; the blocks of the Stats Dashboard |
+| 1 | Panel | `rgb(255 255 255 / 88%)` | Reading sections (About Me, Stack), over the constellation; the blocks of the Stats Dashboard |
 | 2 | Ink | `#111111` | Highest surface — the filled primary button only |
 
 ## Elevation
@@ -283,13 +283,13 @@ Full-bleed sections on the cream page, max content width ~1280px centered. Hero 
 
 1. **Hero Section**: Full-bleed #f2f1ec canvas. Two-column split. Left: headline at 78px Inter weight 400, #111111, letter-spacing -3.12px, reading 'Unlock collective wisdom.' Body copy at 18px weight 200 Inter, #111111, max-width 480px. Above body, a small uppercase label at 14px weight 600, #c4001a red, letter-spacing 0.35px. Below body, a filled black pill button: #111111 background, #f2f1ec text, red on hover, 14px weight 600 uppercase, 24px border-radius, 14px vertical padding × 18px horizontal padding. Right: large particle constellation visualization (thousands of tiny red, ink and gray triangles forming a 3D bust — head, neck and shoulders).
 
-2. **Section Headline + Body**: on a Section Panel (gray rgb(210 210 210) at 55% over #f2f1ec, 24px radius, 36px padding). Left-aligned headline at 42px Inter weight 400, #111111, letter-spacing -1.68px. Supporting body text at 18px weight 200 Inter, #3d3d3d, max-width 520px. No borders, no shadows.
+2. **Section Headline + Body**: on a Section Panel (white at 88% over #f2f1ec, 24px radius, 36px padding). Left-aligned headline at 42px Inter weight 400, #111111, letter-spacing -1.68px. Supporting body text at 18px weight 400 Inter, #3d3d3d, max-width 520px. 1px border and soft shadow.
 
 3. **Navigation Bar**: #f2f1ec background. Left: 28px RH monogram (red #c4001a → deep red #8f0013 gradient, ink #111111 corner fragment), no wordmark. Right, in this order: 64px language pill with the code ('EN') and a chevron in #6b6b6b, 1px #6b6b6b border; filled black pill 'Contact' button with the white 16px LinkedIn logo after the text, opening LinkedIn in a new tab — #111111 background, #f2f1ec text, red on hover, 24px radius, 14px weight 600 uppercase; three-line menu icon in #111111 that opens a full-screen translucent cream menu with 'About Me', 'Stack' and 'Photos' in large ink Inter weight 400, red on hover.
 
-4. **About Me Card**: on a Section Panel, no border. Large portrait photo with 24px border-radius. Above name: role label 'DEVELOPER' at 12px Inter weight 400, #c4001a, uppercase. Below photo: name 'Rodrigo Holme' at 27px Inter weight 400, #111111. Social icons inline as small glyphs in #6b6b6b, ink on hover.
+4. **About Me Card**: on a Section Panel, no border. Large portrait photo with 24px border-radius. Above name: role label 'DEVELOPER' at 12px Inter weight 400, #c4001a, uppercase. Below photo: name 'Rodrigo Holme' at 27px Inter weight 400, #111111. Below the bio, "Encuéntrame en" and three outline pill buttons with ink icon and network name.
 
-5. **Instagram Strip**: a row of Post Cards (gray rgb(210 210 210) at 55% over #f2f1ec, 24px radius, 12px padding, 240px wide on mobile and 280px from 768px), each with a 4:5 photo (12px radius) and three lines of caption at 18px weight 200 #3d3d3d plus an underlined 14px uppercase 'Ver más'. The row drifts slowly right to left and loops; above it on the right, an outline pill 'PAUSAR' (1px #111111 border); from 768px, 44px ink circles with cream chevrons over both edges. No dots, no scrollbar. With no posts: only 'Coming soon' in 14px uppercase #6b6b6b.
+5. **Instagram Strip**: a row of Post Cards (no frame, on the section panel, 240px wide on mobile and 280px from 768px), each with a 4:5 photo (12px radius) and three lines of caption at 18px weight 400 #3d3d3d plus an underlined 14px uppercase 'Ver más'. The row drifts slowly right to left and loops; above it on the right, an outline pill 'PAUSAR' (1px #111111 border); from 768px, 44px ink circles with cream chevrons over both edges. No dots, no scrollbar. With no posts: only 'Coming soon' in 14px uppercase #6b6b6b.
 
 ## Similar Brands
 
@@ -305,7 +305,7 @@ Full-bleed sections on the cream page, max content width ~1280px centered. Hero 
 :root {
   /* Colors */
   --color-bg: #f2f1ec;
-  --color-surface: rgb(210 210 210 / 55%);
+  --color-surface: rgb(255 255 255 / 88%);
   --color-text: #111111;
   --color-text-soft: #3d3d3d;
   --color-muted: #6b6b6b;
@@ -379,7 +379,7 @@ Full-bleed sections on the cream page, max content width ~1280px centered. Hero 
 
   /* Surfaces */
   --surface-cream-canvas: #f2f1ec;
-  --surface-panel: rgb(210 210 210 / 55%);
+  --surface-panel: rgb(255 255 255 / 88%);
   --surface-ink: #111111;
 }
 ```
@@ -390,7 +390,7 @@ Full-bleed sections on the cream page, max content width ~1280px centered. Hero 
 @theme {
   /* Colors */
   --color-bg: #f2f1ec;
-  --color-surface: rgb(210 210 210 / 55%);
+  --color-surface: rgb(255 255 255 / 88%);
   --color-text: #111111;
   --color-text-soft: #3d3d3d;
   --color-muted: #6b6b6b;

@@ -1,9 +1,8 @@
-/* Instagram strip (009). Each post is a card like those of About Me and Stack (007). */
+/* Instagram strip (009). The section has the panel (012): the photos have no frame of their own. */
 :host {
   display: block;
   --card-width: 240px;
   --card-gap: var(--spacing-18);
-  --card-padding: var(--spacing-12);
 }
 
 @media (min-width: 768px) {
@@ -62,11 +61,7 @@
 
 .card {
   flex: none;
-  box-sizing: border-box;
   width: var(--card-width);
-  padding: var(--card-padding);
-  border-radius: var(--radius-cards);
-  background: var(--color-surface);
 }
 
 .photo {
@@ -74,7 +69,7 @@
   width: 100%;
   padding: 0;
   border: 0;
-  border-radius: calc(var(--radius-cards) - var(--card-padding));
+  border-radius: var(--radius-field);
   background: rgb(17 17 17 / 8%);
   overflow: hidden;
   cursor: zoom-in;
@@ -88,7 +83,7 @@
   object-fit: cover;
 }
 
-/* Three lines, as on Instagram; line breaks kept. Graphite on the card: 8.2:1. */
+/* Three lines, as on Instagram; line breaks kept. */
 .caption {
   display: -webkit-box;
   margin: var(--spacing-12) 0 0;
@@ -137,10 +132,8 @@
   .arrow {
     position: absolute;
     z-index: 1;
-    /* Centred on the photos: padding + half of the 4:5 photo − half of the button. */
-    top: calc(
-      4px + var(--card-padding) + (var(--card-width) - 2 * var(--card-padding)) * 0.625 - 22px
-    );
+    /* Centred on the photos: room of the strip + half of the 4:5 photo − half of the button. */
+    top: calc(4px + var(--card-width) * 0.625 - 22px);
     display: grid;
     place-items: center;
     width: 44px;

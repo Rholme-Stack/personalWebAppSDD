@@ -29,6 +29,13 @@ describe('Photos', () => {
     expect(compiled.querySelector('section#photos')).not.toBeNull();
   });
 
+  it('should put the title and the strip on a panel', async () => {
+    const compiled = (await render('en')).nativeElement as HTMLElement;
+    const panel = compiled.querySelector('section#photos > .panel');
+    expect(panel?.querySelector('#photos-title')).toBeTruthy();
+    expect(panel?.querySelector('.strip-placeholder')).toBeTruthy();
+  });
+
   it.each<[Lang, string]>([
     ['en', 'Photos'],
     ['es', 'Fotos'],

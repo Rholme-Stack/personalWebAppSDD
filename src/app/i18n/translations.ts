@@ -28,7 +28,10 @@ export interface Translations {
   role: string;
   about: {
     title: string;
+    /** Three paragraphs separated by a blank line. */
     bio: string;
+    /** Over the personal links (012). */
+    socialTitle: string;
     photoAlt: string;
     socialLabel: (label: string) => string;
   };
@@ -69,7 +72,8 @@ const en: Translations = {
   role: 'Developer',
   about: {
     title: 'About Me',
-    bio: "I'm a developer working with C#, .NET, Angular and SQL Server. When I'm not coding, you'll find me doing sport: running and cycling are my thing.",
+    bio: "I'm a full-stack developer. I work with C#, .NET, Angular and SQL Server. I'm curious by nature, and I love learning new technologies and putting them into practice.\n\nWhen I'm not coding, sport is my other passion: I love going out for a run and discovering new routes on my bike.\n\nI also love to travel. I've been lucky to get to know very different places and cultures around the world, and every trip has taught me another way of looking at things.",
+    socialTitle: 'Find me on',
     photoAlt: 'Photo of Rodrigo Holme',
     socialLabel: (label) => `Rodrigo Holme on ${label} (opens in a new tab)`,
   },
@@ -105,7 +109,8 @@ const es: Translations = {
   role: 'Desarrollador',
   about: {
     title: 'Sobre mí',
-    bio: 'Soy desarrollador y trabajo con C#, .NET, Angular y SQL Server. Cuando no estoy programando, me encontrarás haciendo deporte: correr y montar en bici son lo mío.',
+    bio: 'Soy desarrollador full stack. Trabajo con C#, .NET, Angular y SQL Server. Soy curioso por naturaleza y me gusta aprender tecnologías nuevas y ponerlas en práctica.\n\nCuando no estoy programando, el deporte es mi otra pasión: me encanta salir a correr y descubrir rutas nuevas en bici.\n\nTambién me encanta viajar. He tenido la suerte de conocer lugares y culturas muy distintas por el mundo, y cada viaje me ha enseñado otra manera de ver las cosas.',
+    socialTitle: 'Encuéntrame en',
     photoAlt: 'Foto de Rodrigo Holme',
     socialLabel: (label) => `Rodrigo Holme en ${label} (se abre en una pestaña nueva)`,
   },
@@ -141,7 +146,8 @@ const ptBR: Translations = {
   role: 'Desenvolvedor',
   about: {
     title: 'Sobre mim',
-    bio: 'Sou desenvolvedor e trabalho com C#, .NET, Angular e SQL Server. Quando não estou programando, você vai me encontrar praticando esporte: corrida e ciclismo são a minha praia.',
+    bio: 'Sou desenvolvedor full stack. Trabalho com C#, .NET, Angular e SQL Server. Sou curioso por natureza e gosto de aprender novas tecnologias e colocá-las em prática.\n\nQuando não estou programando, o esporte é a minha outra paixão: adoro sair para correr e descobrir novos caminhos de bicicleta.\n\nTambém adoro viajar. Tive a sorte de conhecer lugares e culturas muito diferentes pelo mundo, e cada viagem me ensinou um novo jeito de ver as coisas.',
+    socialTitle: 'Me encontre em',
     photoAlt: 'Foto de Rodrigo Holme',
     socialLabel: (label) => `Rodrigo Holme no ${label} (abre em uma nova aba)`,
   },

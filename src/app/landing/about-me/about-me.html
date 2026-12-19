@@ -13,7 +13,8 @@
         <p class="role">{{ t().role }}</p>
         <h3 class="name">{{ profile.name }}</h3>
         <p class="bio">{{ t().about.bio }}</p>
-        <ul class="social">
+        <p id="social-title" class="social-title">{{ t().about.socialTitle }}</p>
+        <ul class="social" aria-labelledby="social-title">
           @for (link of profile.socialLinks; track link.network) {
             <li>
               <a
@@ -23,7 +24,8 @@
                 [attr.aria-label]="t().about.socialLabel(link.label)"
                 (click)="trackClick(link.network)"
               >
-                <img [src]="link.icon" alt="" width="32" height="32" />
+                <img [src]="link.icon" alt="" width="20" height="20" />
+                <span>{{ link.label }}</span>
               </a>
             </li>
           }

@@ -95,11 +95,37 @@ describe('AboutMe', () => {
     vi.restoreAllMocks();
   });
 
-  it('should show the social icons at 32 px', async () => {
+  it.each<[Lang, string]>([
+    ['en', 'travel'],
+    ['es', 'viajar'],
+    ['pt-BR', 'viajar'],
+  ])('should tell about Rodrigo in three paragraphs in %s', async (lang, word) => {
+    const compiled = await render(lang);
+    const paragraphs = compiled.querySelector('.bio')!.textContent!.split('\n\n');
+    expect(paragraphs.length).toBe(3);
+    expect(paragraphs[2]).toContain(word);
+  });
+
+  it.each<[Lang, string]>([
+    ['en', 'Find me on'],
+    ['es', 'Encuéntrame en'],
+    ['pt-BR', 'Me encontre em'],
+  ])('should title the links in %s', async (lang, title) => {
+    const compiled = await render(lang);
+    expect(compiled.querySelector('.social-title')?.textContent?.trim()).toBe(title);
+  });
+
+  it('should show the name of each network on its button', async () => {
+    const compiled = await render('en');
+    const names = Array.from(compiled.querySelectorAll('.social a'), (a) => a.textContent?.trim());
+    expect(names).toEqual(['LinkedIn', 'GitHub', 'Instagram']);
+  });
+
+  it('should show the social icons at 20 px', async () => {
     const compiled = await render('en');
     const icons = Array.from(compiled.querySelectorAll('.social img'));
     expect(icons.map((img) => [img.getAttribute('width'), img.getAttribute('height')])).toEqual(
-      Array(3).fill(['32', '32']),
+      Array(3).fill(['20', '20']),
     );
   });
 

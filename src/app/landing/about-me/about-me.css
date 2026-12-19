@@ -41,27 +41,52 @@
   margin: 0 0 var(--spacing-24);
   max-width: 56ch;
   color: var(--color-text-soft);
+  white-space: pre-line;
+}
+
+.social-title {
+  margin: 0 0 var(--spacing-12);
+  font-size: var(--text-nav-label);
+  font-weight: var(--font-weight-semibold);
 }
 
 .social {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--spacing-12);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Outlined pill with icon and name; filled with ink on hover. 44px tall for a finger. */
 .social a {
   display: inline-flex;
-  padding: var(--spacing-6);
-  border-radius: var(--spacing-6);
+  align-items: center;
+  gap: var(--spacing-12);
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: var(--spacing-6) var(--spacing-18);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-buttons);
+  background: #fff;
+  font-size: var(--text-nav-label);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
 }
 
-.social a:hover img {
+/* The icon files are gray: turned to ink, and to white on the filled button. */
+.social img {
+  width: 20px;
+  height: 20px;
   filter: brightness(0);
 }
 
-.social img {
-  width: 32px;
-  height: 32px;
+.social a:hover {
+  background: var(--color-text);
+  color: #fff;
+}
+
+.social a:hover img {
+  filter: brightness(0) invert(1);
 }

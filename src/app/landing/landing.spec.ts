@@ -60,6 +60,8 @@ describe('Landing', () => {
     expect(note?.textContent?.trim().startsWith(start)).toBe(true);
     expect(note?.textContent).toMatch(/IP/);
     expect(compiled.querySelector('main')?.lastElementChild).toBe(note);
+    expect(note?.querySelector(':scope > .panel')).not.toBeNull();
+    expect(note?.closest('#photos')).toBeNull();
   });
 
   it('should not have a contact section or form', async () => {
